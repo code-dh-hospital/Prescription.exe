@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1130.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32611303-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32611303-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32611303-NasDHSolutions.json)</sup></sup></sub>
+- ✨: **Tên người ký trên bảng kê chi phí (từ OTH.Entity, OTH.Adapter, OTH.XForms & XtraRPT):** Bảng kê lấy được họ tên người ký (bệnh nhân / thân nhân, public.pschuky.tennguoiky) dưới chữ ký người bệnh. Trên mẫu Phiếu 01 dùng song song: parameter pTenNguoiKyBenhNhan, marker <<BNNAME>> (giữ cỡ chữ của ô, tự xuống hàng) hoặc trường Footer.TenNguoiKyBenhNhan.
+- 🐛: Bệnh nhân ký lại xong in bảng kê vẫn ra chữ ký cũ khi form còn giữ bảng kê; mẫu có ô <<BNSIGN>> làm mất marker <<BNNAME>>. Nay mỗi lần in bảng kê đọc lại chữ ký, ngày ký, tên người ký từ pschuky (ưu tiên chữ ký dùng chung).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1026
+- 📗: Tài liệu: [Mo-ta-yeucau-1026-ten-nguoi-ky-chu-ky-benh-nhan.md - mục VIII](../../Mo-ta-he-thong/SO-HOA/Mo-ta-yeucau-1026-ten-nguoi-ky-chu-ky-benh-nhan.md). Không đổi cấu trúc CSDL.
+- 📕: Prescription → Khám bệnh / Bệnh án ngoại trú → Bệnh nhân ký → in Phiếu 01 (bảng kê ngoại trú, BANT): chữ ký và tên người ký mới nhất, không cần đóng form.
+
 ## [v.3.26.1130.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32611302-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32611302-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32611302-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Phát hành lại `Prescription.exe` `v.3.26.1130.2` sau khi `HospitalToaThuoc.dll` (`1.26.1130.1`) và `HosPre.DataAccess.dll` (`1.26.1130.1`) đã được CI build & đẩy đầy đủ lên `dhlibraries`, đảm bảo `Prescription.exe` liên kết trọn vẹn bản mới của cả 2 DLL.
 - ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1105 | https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/429
