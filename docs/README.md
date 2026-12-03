@@ -6,6 +6,23 @@
 
 #
 
+## [v.3.26.1203.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612035-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612035-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612035-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Cập nhật tích hợp OTH.Adapter.dll (1.26.1203.1) & DH.ThongTinKSK.dll (1.26.1203.1) trên FrmThongTinSKSS: kiểm tra PARA, SO_CCCD_NND / SO_CCCD_NND_TRE (9 hoặc 12 số), MA_NHOM_ICD tồn tại current.dmnhomicd (chọn nhiều ;), DAN_TOC_CON tồn tại current.dmdantoc (chọn 1, hỗ trợ mã 99), 2 popup DevExpress GridControl có icon nút **[Chọn]** / **[Hủy]**, chuẩn hóa , ➔ ., cận sinh học, check chéo và chặn Paste.
+- 🐛: Khắc phục lỗi SQL GetDefaultHisInfo (
+gaykcb), tnTaoMaGcs_Click (de_sosinh::text), AutoFillDefaultFromHis (quy đổi m ➔ cm), SaveHoSo không ghi đè tab khác, GetCurrentLoaiHoSo giữ đúng tab khi ở Tab 7, và FillDtoToControls xóa trắng khi **[Bỏ qua]**.
+- ☑: [hdhiswork/LOI#1116 (review #56582 & #56608)](https://i.dh-his.com/hdhiswork/LOI/issues/1116#issuecomment-56608)
+- 📗: Không thay đổi cấu trúc CSDL. Mô tả: [Mo-ta-loi-1116-ra-soat-skss-qd3412.md](../../Mo-ta-he-thong/XML130/Mo-ta-loi-1116-ra-soat-skss-qd3412.md)
+- 📕: Đã kiểm thử thực tế trên Prescription.exe với đầy đủ 9 ảnh minh chứng:
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-tab1-chan-para.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-tab1-chan-cannang.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-tab1-chan-chieucao.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-tab1-chan-huyetap.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-tab3-chon-dantoc.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-tab3-chan-icd-i10.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-tab3-chon-nhieuma-icd.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-tab6-chan-chiSo-cccd.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-tab7-guicong-thanhcong.jpg)
+
 ## [v.3.26.1203.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612034-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612034-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612034-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Cập nhật tích hợp `OTH.Adapter.dll (1.26.1203.1)` & `DH.ThongTinKSK.dll (1.26.1203.1)` trên `FrmThongTinSKSS`: kiểm tra `PARA`, `SO_CCCD_NND` / `SO_CCCD_NND_TRE` (9 hoặc 12 số), `MA_NHOM_ICD` tồn tại `current.dmnhomicd` (chọn nhiều `;`), `DAN_TOC_CON` tồn tại `current.dmdantoc` (chọn 1, hỗ trợ mã `99`), 2 popup DevExpress `GridControl` có icon nút **[Chọn]** / **[Hủy]**, chuẩn hóa `,` ➔ `.`, cận sinh học, check chéo và chặn Paste.
 - 🐛: Khắc phục lỗi SQL `GetDefaultHisInfo` (`ngaykcb`), `btnTaoMaGcs_Click` (`de_sosinh::text`), `AutoFillDefaultFromHis` (quy đổi m ➔ cm), `SaveHoSo` không ghi đè tab khác, `GetCurrentLoaiHoSo` giữ đúng tab khi ở Tab 7, và `FillDtoToControls` xóa trắng khi **[Bỏ qua]**.
