@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1203.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612033-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612033-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612033-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Bổ sung Para mã bệnh chính YHCT (`mayhct`) và tên bệnh chính YHCT (`tenyhct`) khi in Phiếu hẹn khám lại trên `FrmKhamBenh`, `FrmRaToa`, `FrmBenhAnNgoaiTru`; bổ sung Para mã ICD 10 (`pMaICD`), mã bệnh phụ (`pMaICDP`), chẩn đoán chính/phụ (`pKqcdoan`, `pKqcdoanP`), mã bệnh chính YHCT (`pMaYHCT`) và tên bệnh chính YHCT (`pTenYHCT`) khi in Phiếu chỉ định CLS trên `FrmCanLamSang`.
+- 🐛: Không có.
+- ☑: [YEUCAU#1077](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1077) | [Phân tích #466](https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/466)
+- 📗: [Mo-ta-yeucau-1077-bo-sung-para-yhct-icd10-phieu-hen-cls.md](../../Mo-ta-he-thong/PHIEU-CHIDINH-KETQUA-CLS/Mo-ta-yeucau-1077-bo-sung-para-yhct-icd10-phieu-hen-cls.md)
+- 📕: Hình ảnh kiểm chứng:
+  ![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1077/debug-image-prescription-frmcanlamsang-phieuchidinhcls-yhct.jpg)
+  ![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1077/debug-image-prescription-frmbenhanngoaitru-phieuhen-yhct.jpg)
+
 ## [v.3.26.1203.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612032-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612032-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612032-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Chọn thuốc (`FrmChonThuoc`, hoàn thiện theo góp ý kiểm thử): cột chữ *Tên thuốc*, *Tên hoạt chất*, *Hàm lượng*, *Nhà sản xuất*, *Ghi chú* mặc định tự xuống dòng (tối đa 2 dòng như *Tên thuốc*), trường thêm từ `current.dmthuoc` mặc định tick *Xuống dòng*; nút **Mặc định** trong *Cấu hình cột* trả ngay form đang mở về như chưa cấu hình (không cần mở lại).
 - 🐛: Chọn thuốc: `cauhinh_json` lưu cả các trường danh mục không chọn (~6 KB / máy) → chỉ lưu cột đang hiện (~0,8 KB); bỏ chọn trường đã thêm thì cột ẩn ngay; nạp trường danh mục đọc cả bảng `dmthuoc` → chỉ đọc thuốc đang có trên lưới.
