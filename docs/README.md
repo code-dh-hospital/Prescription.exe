@@ -6,6 +6,16 @@
 
 #
 
+## [v.3.26.1203.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612030-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612030-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612030-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Bổ sung ràng buộc độ dài (`MaxLength`), kiểm tra phím nhập số nguyên/thập phân (`KeyPress`) trên `FrmThongTinSKSS` (`DH.ThongTinKSK.dll`) và validate kiểu dữ liệu, miền giá trị, CCCD chuẩn QĐ 3412/QĐ-BYT trong `ASkssBmte.ValidateHoSo` (`OTH.Adapter.dll`).
+- 🐛: Ngăn nhập chữ và chặn lưu khi nhập sai định dạng số nguyên, số thập phân, CCCD trên các tab Khám thai, Sinh đẻ & Trẻ sơ sinh, Phá thai, Trẻ em dưới 6 tuổi (giữ `PARA` linh hoạt theo quy ước nội bộ HIS).
+- ☑: [hdhiswork/LOI#1116 (comment #56534)](https://i.dh-his.com/hdhiswork/LOI/issues/1116#issuecomment-56534 (hdhiswork/LOI#1116))
+- 📗: Không thay đổi cấu trúc CSDL. Mô tả: [Mo-ta-loi-1116-ra-soat-skss-qd3412.md](../../Mo-ta-he-thong/XML130/Mo-ta-loi-1116-ra-soat-skss-qd3412.md)
+- 📕: Người dùng đã kiểm thử thực tế trên `Prescription.exe`, xác nhận lưu hợp lệ ở Tab 1, Tab 3 và chặn đúng định dạng CCCD ở Tab 6.
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-khamthai-luu-hople.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-desosinh-luu-hople.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1116/debug-image-prescription-frmthongtinskss-treduoi6t-chan-saidinhdang.jpg)
+
 ## [v.3.26.1202.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612025-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612025-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612025-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Chức năng `Xem lại chữ ký` trên `FrmBenhAnNgoaiTru` hiển thị kèm tên người ký qua `XtraRPT.Xtra.ViewSignature`.
 - 🐛: Sửa lỗi xem lại chữ ký ở BANT thiếu tên người ký.
