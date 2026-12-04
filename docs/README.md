@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1204.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612043-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612043-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612043-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Tổng hợp DLL: DH.PublicCLS] Cập nhật `Prescription.exe` với bản sửa sau review của `DH.PublicCLS` (YEUCAU #1081): sửa logic CV 2384 cho BHYT trái tuyến, fail-closed số dư đợt điều trị, đồng bộ phân loại `maba`/`bant`, hỗ trợ `TAMPHUC_MODERN`/`VNHI_MODERN`, và dùng đúng cột `thanhtienmg`.
+- 🐛: Đóng gói lại `Prescription.exe` để nhận các bản sửa lỗi review C1–C4, H1/H4, M1–M3 từ `DH.PublicCLS`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1081
+- 📗: Không thay đổi schema CSDL. Mô tả: [Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DH-PACS/Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md)
+- 📕: Đảm bảo chỉ định ngoại trú và BANT tại phòng khám tuân thủ chuẩn xác các tham số BHYT/chênh lệch/CV 2384 khi bật `AfterPayment`.
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-image-frmcanlamsang-canhbao-guitay-chuathu.png)
+🎬 **Video kiểm thử E2E trên phân hệ thật (9/9 trường hợp · 02:00 · 1600×900 HD):** [debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4)
+
 ## [v.3.26.1204.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612042-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612042-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612042-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Cập nhật `Forms/FrmCanLamSang.cs`: hiển thị menu PACS khi `IsModernPacsEnabled()`, đổi nhãn động `Gửi PACS` / `Gửi lại PACS`, bổ sung cảnh báo xác nhận `XMsgBox` HTML (`ConfirmManualSendUnpaidWithUi`) khi gửi tay dịch vụ chưa thu ở chế độ `AfterPayment`, và đảo `infCungChiTra()` chạy trước `sendPACS_VinhPhat()`.
 - 🐛: Khắc phục lỗi ẩn menu PACS khi chọn `AfterPayment` và cập nhật `psdangky.psphaitra` trước khi điều phối PACS.
