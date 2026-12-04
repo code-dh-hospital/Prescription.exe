@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1204.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612041-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612041-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612041-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Bổ sung mục menu **`Hồ sơ - Ký số tờ II. Bệnh án`** (`hoso_kyso_to2`) vào `btnLapHoSo.DropDownContextMenu` trên 4 form Tổng kết bệnh án ngoại trú (`FrmTKBANTYHCT`, `FrmTKBANTChung`, `FrmTKBANTPHCN`, `FrmTKBANTRHM`) để ký số riêng tờ II. Bệnh án mà không cần kết thúc điều trị.
+- 🐛: Không phát sinh.
+- ☑: [YEUCAU#1080](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1080#issuecomment-56821 (hdhiswork/YEUCAU#1080))
+- 📗: [Mo-ta-yeucau-1080-in-ky-so-to-2-benh-an-ngoai-tru.md](../../Mo-ta-he-thong/BANT/Mo-ta-yeucau-1080-in-ky-so-to-2-benh-an-ngoai-tru.md)
+- 📕:
+  - ![FrmTKBANTYHCT Hồ sơ - Ký số tờ II. Bệnh án (FullFlow)](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1080/debug-image-prescription-frmtkbantyhct-hosokysoto2-fullflow.jpg)
+  - ![FrmTKBANTYHCT Hồ sơ - Ký số tờ II. Bệnh án](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1080/debug-image-prescription-frmtkbantyhct-hosokysoto2.png)
+
 ## [v.3.26.1204.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612040-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612040-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612040-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đóng gói phát hành lại `Prescription.exe` đồng bộ đầy đủ với `DH.PublicCLS.dll` (`3.26.1203.1`), `OTH.XForms.v.1.0.dll` (`1.26.1203.0`) và `OTH.Entity.dll` (`1.26.1203.0`) trên `dhlibraries`.
 - 🐛: Đảm bảo bản đóng gói CI `Prescription.exe` mang đúng `DH.PublicCLS.dll v.3.26.1203.1` hỗ trợ mapping `EOptionPACS.ModalityGroupMap` (`XQ/XQKTS -> DR`, ...) khi gửi/hủy chỉ định và cập nhật hành chính PACS trên `FrmCanLamSang`.
