@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1204.9]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612049-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612049-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612049-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [OTH, OTH.XForms] Đóng gói bản build `Prescription.exe` đồng bộ sửa lỗi cô lập chữ ký điện tử người bệnh giữa các lần in bảng kê (`BKChiPhiKCB6556`) và giữ trạng thái khóa/mở khóa nút `Print` đúng luồng review ký / xem in.
+- 🐛: Sửa lỗi in bảng kê ở `Prescription` lấy chữ ký điện tử của bệnh nhân trước cho bệnh nhân sau không có chữ ký điện tử.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1026
+- 📗: Không thay đổi cấu trúc CSDL. [Mo-ta-yeucau-1026-ten-nguoi-ky-chu-ky-benh-nhan.md](../../Mo-ta-he-thong/SO-HOA/Mo-ta-yeucau-1026-ten-nguoi-ky-chu-ky-benh-nhan.md)
+- 📕: ![Kiểm chứng Bảng kê QĐ 697 mở khóa nút Print và cô lập chữ ký giữa các bệnh nhân](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1026/debug-image-dhbaocao-tongket697-mokhoanutin.jpg)
+
 ## [v.3.26.1204.8]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612048-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612048-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612048-NasDHSolutions.json)</sup></sup></sub>
 - ✨: QĐ 3556: `FrmKhamBenh` lưu `psdangky.maicd_dautien` (chỉ mã ICD chính lần khám đầu, chỉ ghi khi rỗng; CSDL chưa có cột thì bỏ qua) và gắn chọn thuật ngữ lâm sàng (`UCDienBienThuatNguLS.ChonThuatNguDialog`, `F9` / menu chuột phải `txtHoiBenh_KB`); `FrmGhiNhanThucHienCLS` cho phép xác nhận tiếp khi nhân viên thực hiện đang thực hành chưa có CCHN; `FrmTKChiPhi` (mẫu cũ) cấn trừ trần 6 TLCS cho tổng kết chi phí BANT.
 - 🐛: Không.
