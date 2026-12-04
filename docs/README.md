@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1204.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612042-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612042-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612042-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Cập nhật `Forms/FrmCanLamSang.cs`: hiển thị menu PACS khi `IsModernPacsEnabled()`, đổi nhãn động `Gửi PACS` / `Gửi lại PACS`, bổ sung cảnh báo xác nhận `XMsgBox` HTML (`ConfirmManualSendUnpaidWithUi`) khi gửi tay dịch vụ chưa thu ở chế độ `AfterPayment`, và đảo `infCungChiTra()` chạy trước `sendPACS_VinhPhat()`.
+- 🐛: Khắc phục lỗi ẩn menu PACS khi chọn `AfterPayment` và cập nhật `psdangky.psphaitra` trước khi điều phối PACS.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1081
+- 📗: Không thay đổi schema CSDL. Mô tả: [Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/DH-PACS/Mo-ta-yeucau-1081-pacs-gui-sau-thu-vien-phi.md)
+- 📕: Tại phòng khám ngoại trú (`Prescription`), dịch vụ BHYT không chênh lệch tự gửi ngay khi lưu, dịch vụ thu phí/chênh lệch chờ thu ở `Fees` hoặc gửi tay có cảnh báo xác nhận.
+![](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-image-frmcanlamsang-canhbao-guitay-chuathu.png)
+🎬 **Video kiểm thử E2E trên phân hệ thật (9/9 trường hợp · 02:00 · 1600×900 HD):** [debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1081/debug-video-yeucau-1081-pacs-afterpayment-e2e-live.mp4)
+
 ## [v.3.26.1204.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612041-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612041-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612041-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Bổ sung mục menu **`Hồ sơ - Ký số tờ II. Bệnh án`** (`hoso_kyso_to2`) vào `btnLapHoSo.DropDownContextMenu` trên 4 form Tổng kết bệnh án ngoại trú (`FrmTKBANTYHCT`, `FrmTKBANTChung`, `FrmTKBANTPHCN`, `FrmTKBANTRHM`) để ký số riêng tờ II. Bệnh án mà không cần kết thúc điều trị.
 - 🐛: Không phát sinh.
