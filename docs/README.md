@@ -6,6 +6,16 @@
 
 #
 
+## [v.3.26.1204.10]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326120410-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326120410-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326120410-NasDHSolutions.json)</sup></sup></sub>
+- ✨: N/A (Đồng bộ thư viện `DH.XML4750` cho Giấy cam kết chấp thuận PT-TT-GMHS ngoại trú / BANT)
+- 🐛: Đồng bộ bản sửa lỗi `DH.XML4750` (`xfrmGiayChapThuan_PhauThuat`): đọc đúng cột `taibien_phauthuat` cho `chkTB0..chkTB5` (không bị tự động check theo Phương pháp gây mê hoặc mất lựa chọn khi lưu) và chỉnh `Anchor = Top`, `TabIndex = 1` cho nút `In` để 3 nút `Cập nhật` – `In` – `Đóng` căn giữa thẳng hàng.
+- ☑: [hdhiswork/LOI#1122](https://i.dh-his.com/hdhiswork/LOI/issues/1122)
+- 📗: Không thay đổi cấu trúc CSDL (đọc đúng cột `current.phauthuat.taibien_phauthuat`).
+- 📕: Áp dụng cho luồng ngoại trú / bệnh án ngoại trú (`FrmPhauThuat` $\to$ `xfrmGiayChapThuan_PhauThuat`). Đã kiểm chứng qua `dh-his-bridge` trên ca bệnh `2026023025` (`N23.20260930.113324`).
+  - 🎬 **Video kiểm chứng đầy đủ (có ghi chú trong video):** [debug-video-loi-1122-fullcheck-da-het-loi.mp4](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1122/202612041321-debug-video-loi-1122-fullcheck-da-het-loi.mp4)
+  - ![Luồng 1: Chỉ chọn Phương pháp gây mê và bố cục nút chuẩn](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1122/202612041321-308_debug-image-dhxml4750-giaycamketpttt-luong1-chigayme-nut-chuan.png)
+  - ![Luồng 2: Chỉ chọn Nguy cơ tai biến và bố cục nút chuẩn](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-1122/202612041321-309_debug-image-dhxml4750-giaycamketpttt-luong2-chitaibien-nut-chuan.png)
+
 ## [v.3.26.1204.9]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612049-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612049-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612049-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [OTH, OTH.XForms] Đóng gói bản build `Prescription.exe` đồng bộ sửa lỗi cô lập chữ ký điện tử người bệnh giữa các lần in bảng kê (`BKChiPhiKCB6556`) và giữ trạng thái khóa/mở khóa nút `Print` đúng luồng review ký / xem in.
 - 🐛: Sửa lỗi in bảng kê ở `Prescription` lấy chữ ký điện tử của bệnh nhân trước cho bệnh nhân sau không có chữ ký điện tử.
