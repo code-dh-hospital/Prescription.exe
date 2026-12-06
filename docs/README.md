@@ -6,6 +6,30 @@
 
 #
 
+## [v.3.26.1206.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612062-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612062-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612062-NasDHSolutions.json)</sup></sup></sub>
+- ✨: QĐ 3556: `FrmKhamBenh` lưu `psdangky.maicd_dautien` (chỉ mã ICD chính lần khám đầu, chỉ ghi khi rỗng; CSDL chưa có cột thì bỏ qua) và gắn chọn thuật ngữ lâm sàng (`UCDienBienThuatNguLS.ChonThuatNguDialog`, `F9` / menu chuột phải `txtHoiBenh_KB`); `FrmGhiNhanThucHienCLS` cho phép xác nhận tiếp khi nhân viên thực hiện đang thực hành chưa có CCHN; `FrmTKChiPhi` (mẫu cũ) cấn trừ trần 6 TLCS cho tổng kết chi phí BANT.
+- 🐛: Không.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167
+- 📗: Chạy script cập nhật cấu trúc CSDL QĐ 3556 trong mô tả trước khi bật QĐ 3556 (phần mềm tự kiểm tra, thiếu thì báo danh sách cột và không cho bật). Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: Khám bệnh -> lưu chẩn đoán lần đầu; BANT -> Tổng kết chi phí.
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-prescription-frmkhambenh-ucdienbienthuatnguls.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-prescription-frmkhambenh-luucddautien-i10.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-prescription-psdangky-maicddautien-i10.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-prescription-frmkhambenh-suacdkhongghide-a00.jpg)
+- ✨: Bổ sung mục menu **`BAĐT - Ký số phiếu chỉ định`** và **`BAĐT - Hủy Ký phiếu chỉ định`** trên `FrmCanLamSang`, ánh xạ mã mẫu theo nhóm dịch vụ CLS (`XN -> EMR30008`, `HA -> EMR40007`, `CN -> EMR40011`, `PTT -> EMR80019`) qua `HOSO.KySoEMR` không phụ thuộc `yc.theoloaiha` / `yc.theoloaixn`; dùng chung `FrmNghiOm` (`HosReg.Code`) hỗ trợ ký số BAĐT Phiếu nghỉ ốm (`EMR130018`).
+- 🐛: Không phát sinh.
+- ☑: [YEUCAU#1083](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1083#issuecomment-56853 (hdhiswork/YEUCAU#1083))
+- 📗: [Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md](../../Mo-ta-he-thong/KetNoi-EMR/Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md)
+- 📕:
+  - ![FrmCanLamSang BAĐT CLS](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1083/debug-image-prescription-frmcanlamsang-kysobadt.jpg)
+  - ![FrmNghiOm BAĐT Phiếu nghỉ ốm](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1083/debug-image-register-frmnghiom-kysobadt.jpg)
+- ✨: Đồng bộ đầy đủ `Bệnh` (`mcboChanDoan`), `KQ điều trị` (`mcboKQDieuTri`) và `Giờ KT khám` khi xem lại bệnh nhân đã xác nhận kết thúc khám (cập nhật dòng `dtDsBenhNhan` trong RAM ngay khi bấm `Xác nhận kết thúc khám` và đồng bộ lại từ CSDL qua `dongBoThongTinKetThucKham()` sau `load_ChanDoan()` / `load_KQDieuTri()`).
+- 🐛: Sửa lỗi bệnh nhân mới khám xác nhận kết thúc khám, khi quay ra và vào xem lại chỉ hiển thị `Giờ KT khám` nhưng trống `Bệnh` và `KQ điều trị` (lần 2 `#57073`).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1067#issuecomment-57073 (hdhiswork/YEUCAU#1067)
+- 📗: Dồn nhật ký `HosPre.DataAccess` (`PsDangKyAdapter.GetMocThoiGianKetThucKham` trả thêm `maphong_inphieu`, `ket_qua_dtri`). Không thay đổi DDL CSDL. Mô tả: [Mo-ta-yeucau-1067-ngay-gio-ket-thuc-kham-thuoc-thang.md](../../Mo-ta-he-thong/KHAMBENH/Mo-ta-yeucau-1067-ngay-gio-ket-thuc-kham-thuoc-thang.md)
+- 📕: Đã kiểm thử thực tế trên CSDL `tra_vienydhdt_nhapngayketthuc` (`K8.1 ĐẠT`):
+  - ![Xem lại BN đã kết thúc khám hiển thị đủ Bệnh, KQ điều trị và Giờ KT khám](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1067/debug-image-prescription-frmkhambenh-xemlai-du-thongtin-ketthuc.png)
+
 ## [v.3.26.1206.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612061-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612061-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612061-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [OTH.Entity.v.1.0, Prescription] Bổ sung truyền đầy đủ các trường mới của `Thongtintoathuoc` TT55 (`songayuong`, `taikham`, `congkhoan`, `tenkhoa`, `tenphong`, `phantram`, `mabvdk`, `ngaybd`, `ngaykt`, `cmndqh`, `dienthoaiqh`, `mobile`, `mach`, `huyetap`, `nhietdo`, `nhiptho`, `chieucao`, `hoibenh`) trong `FrmRaToa.BuildToathuocTT55` và `FrmKhamBenh.ToathuocTT55`.
 - 🐛: Sửa lỗi trong `FrmKhamBenh.ToathuocTT55`: gán sai `ngaykcb = drHD["sohd"].toDateTime()` (gây sai ngày ký đơn) sang `drHD["ngaylap"].toDateTime()`, đồng thời bỏ comment gán `dvtuoi = this.lblDvTuoi_KB.Text.Trim()`.
