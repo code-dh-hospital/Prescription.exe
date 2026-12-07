@@ -6,6 +6,44 @@
 
 #
 
+## [v.3.26.1207.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612071-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612071-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612071-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Bổ sung menu **`BAĐT - Ký số tờ II. Bệnh án`** (`kysohosobato2emr`) và **`BAĐT - Hủy Ký số tờ II. Bệnh án`** (`kysohosobato2emrhuy`) nằm ngay dưới nút **`BAĐT - Hủy Ký Hồ sơ bệnh án, Giấy ra viện`** trên 4 form `FrmTKBANTChung`, `FrmTKBANTYHCT`, `FrmTKBANTPHCN`, `FrmTKBANTRHM` để ký số EMR BAĐT riêng tờ II. Bệnh án với mã phiếu **`EMR10054`** (`EMR_PHIEUBENHAN_TO2`) mà không cần kết thúc điều trị; giữ `Hồ sơ - Ký số tờ II. Bệnh án` riêng cho chữ ký số HIS (`cks.url != ""`).
+- 🐛: Khắc phục trường hợp bệnh viện bật đồng thời `cks.url` và BAĐT EMR không ký số EMR được tờ II. Bệnh án (lần 1 `#57112`).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1080#issuecomment-57112 (hdhiswork/YEUCAU#1080)
+- 📗: Dồn nhật ký `OTH.Entity` (`LoaiPhieuKySoEnum.EMR_PHIEUBENHAN_TO2 = 43`, `DHS.EMR_PHIEUBENHAN_TO2 = "EMR10054"`). Mô tả: [Mo-ta-yeucau-1080-in-ky-so-to-2-benh-an-ngoai-tru.md](../../Mo-ta-he-thong/BANT/Mo-ta-yeucau-1080-in-ky-so-to-2-benh-an-ngoai-tru.md)
+- 📕: Đã kiểm chứng cả 4 form `FrmTKBANT*` trên CSDL `nghia_db_vienydhdt2026015943` (đủ `kysohosobato2emr` + `kysohosobato2emrhuy` ngay dưới `kysohosobaemrhuy` và `EMR_PHIEUBENHAN_TO2 = EMR10054`):
+  - ![FrmTKBANTYHCT BAĐT - Ký số tờ II. Bệnh án](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1080/debug-image-prescription-frmtkbantyhct-badt-kysoto2.png)
+- ✨: QĐ 3556: `FrmKhamBenh` lưu `psdangky.maicd_dautien` (chỉ mã ICD chính lần khám đầu, chỉ ghi khi rỗng; CSDL chưa có cột thì bỏ qua) và gắn chọn thuật ngữ lâm sàng (`UCDienBienThuatNguLS.ChonThuatNguDialog`, `F9` / menu chuột phải `txtHoiBenh_KB`); `FrmGhiNhanThucHienCLS` cho phép xác nhận tiếp khi nhân viên thực hiện đang thực hành chưa có CCHN; `FrmTKChiPhi` (mẫu cũ) cấn trừ trần 6 TLCS cho tổng kết chi phí BANT.
+- 🐛: Không.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/167
+- 📗: Chạy script cập nhật cấu trúc CSDL QĐ 3556 trong mô tả trước khi bật QĐ 3556 (phần mềm tự kiểm tra, thiếu thì báo danh sách cột và không cho bật). Mô tả: [Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/XML130/QD3556/Mo-ta-thuc-hien-QD3556-sua-doi-XML130-4750.md)
+- 📕: Khám bệnh -> lưu chẩn đoán lần đầu; BANT -> Tổng kết chi phí.
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-prescription-frmkhambenh-ucdienbienthuatnguls.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-prescription-frmkhambenh-luucddautien-i10.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-prescription-psdangky-maicddautien-i10.jpg)
+![](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-167/debug-image-prescription-frmkhambenh-suacdkhongghide-a00.jpg)
+- ✨: Bổ sung mục menu **`BAĐT - Ký số phiếu chỉ định`** và **`BAĐT - Hủy Ký phiếu chỉ định`** trên `FrmCanLamSang`, ánh xạ mã mẫu theo nhóm dịch vụ CLS (`XN -> EMR30008`, `HA -> EMR40007`, `CN -> EMR40011`, `PTT -> EMR80019`) qua `HOSO.KySoEMR` không phụ thuộc `yc.theoloaiha` / `yc.theoloaixn`; dùng chung `FrmNghiOm` (`HosReg.Code`) hỗ trợ ký số BAĐT Phiếu nghỉ ốm (`EMR130018`).
+- 🐛: Không phát sinh.
+- ☑: [YEUCAU#1083](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1083#issuecomment-56853 (hdhiswork/YEUCAU#1083))
+- 📗: [Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md](../../Mo-ta-he-thong/KetNoi-EMR/Mo-ta-yeucau-1083-ky-so-badt-cls-va-phieu-nghi-om.md)
+- 📕:
+  - ![FrmCanLamSang BAĐT CLS](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1083/debug-image-prescription-frmcanlamsang-kysobadt.jpg)
+  - ![FrmNghiOm BAĐT Phiếu nghỉ ốm](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1083/debug-image-register-frmnghiom-kysobadt.jpg)
+- ✨: Đồng bộ đầy đủ `Bệnh` (`mcboChanDoan`), `KQ điều trị` (`mcboKQDieuTri`) và `Giờ KT khám` khi xem lại bệnh nhân đã xác nhận kết thúc khám (cập nhật dòng `dtDsBenhNhan` trong RAM ngay khi bấm `Xác nhận kết thúc khám` và đồng bộ lại từ CSDL qua `dongBoThongTinKetThucKham()` sau `load_ChanDoan()` / `load_KQDieuTri()`).
+- 🐛: Sửa lỗi bệnh nhân mới khám xác nhận kết thúc khám, khi quay ra và vào xem lại chỉ hiển thị `Giờ KT khám` nhưng trống `Bệnh` và `KQ điều trị` (lần 2 `#57073`).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1067#issuecomment-57073 (hdhiswork/YEUCAU#1067)
+- 📗: Dồn nhật ký `HosPre.DataAccess` (`PsDangKyAdapter.GetMocThoiGianKetThucKham` trả thêm `maphong_inphieu`, `ket_qua_dtri`). Không thay đổi DDL CSDL. Mô tả: [Mo-ta-yeucau-1067-ngay-gio-ket-thuc-kham-thuoc-thang.md](../../Mo-ta-he-thong/KHAMBENH/Mo-ta-yeucau-1067-ngay-gio-ket-thuc-kham-thuoc-thang.md)
+- 📕: Đã kiểm thử thực tế trên CSDL `tra_vienydhdt_nhapngayketthuc` (`K8.1 ĐẠT`):
+  - ![Xem lại BN đã kết thúc khám hiển thị đủ Bệnh, KQ điều trị và Giờ KT khám](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1067/debug-image-prescription-frmkhambenh-xemlai-du-thongtin-ketthuc.png)
+- ✨: Mở rộng kiểm tra CLS trùng trong `FrmCanLamSang.KiemTraClsDaChiDinhChuaThucHien` cho bệnh án ngoại trú (`this.bBANT == true`), kiểm tra theo từng dòng `dtChiDinhCLS` (`dath`, `dalappttt`, `ngaykcb`, `makb`).
+- 🐛: Khắc phục lỗi BANT theo ngày và theo đợt không chỉ định lại được CLS đã chỉ định và đã thực hiện ở ngày khám trước đó (`LOI#1121`). Nguồn phát sinh lỗi: từ `YEUCAU#1020` (21/11/2026), `ChiDinhCLSAdapter.GetChiDinhCLS` mở rộng nạp toàn bộ CLS nhiều ngày của bệnh án `maba` vào `dtChiDinhCLS` (thay vì chỉ lọc 1 ngày như bản trước 27/10), làm `ktTrungCls` bắt trùng các CLS ngày trước nhưng `KiemTraClsDaChiDinhChuaThucHien` chưa duyệt từng dòng `dtChiDinhCLS` cho BANT mà vẫn gọi `KtClsDangThucHien` theo `makb` và `FrmMain.dNgayLV` hiện tại.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1121
+- 📗: Không thay đổi cấu trúc CSDL. Mô tả hệ thống: [Mo-ta-loi-1121-bant-chi-dinh-cls-da-thuc-hien.md](../../Mo-ta-he-thong/KHAMBENH/Mo-ta-loi-1121-bant-chi-dinh-cls-da-thuc-hien.md)
+- 📕: Đã kiểm chứng trên CSDL `tra_duclinh_full_04052026` (`MaBN=2026006111`, `MaBA=N2026000159`, `MaKB=2605002602`, `NgayLV=04/12/2026`):
+  - ![FrmCanLamSang BANT chỉ định lại CLS](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1121/debug-image-prescription-frmcanlamsang-bant-chidinh-lai.png)
+  - ![FrmMain Prescription FullFlow](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1121/debug-image-prescription-frmmain-fullflow.png)
+  - ![Chỉ định thêm thành công TTYTDL(M)-1006 thực tế trên Form thật](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1121/debug-image-prescription-frmcanlamsang-bant-chidinh-them-thucte.jpg)
+
 ## [v.3.26.1207.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612070-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612070-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612070-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Gửi Cổng dữ liệu sức khỏe / Xuất XML 2062 khám sức khỏe: ảnh chữ ký bác sĩ khám (`CKDT_*`) thu nhỏ về rộng tối đa 400 px (PNG nền trong suốt) trước khi nhúng vào XML, ảnh gốc trong danh mục nhân viên không đổi (phiếu in PDF vẫn dùng ảnh gốc). Ký số thất bại thì báo đúng lý do của dịch vụ ký.
 - 🐛: Ký số XML 2062 KSK báo `Unexpected character encountered while parsing value: {. Path 'database64', position 31` (TTYT Đức Linh): ảnh chữ ký gốc 0,8 - 2,85 MB lặp ở nhiều thẻ `CKDT_*` làm XML 19 MB, SoftDreams từ chối request > 20 MB (`UT000020`) và C# không đọc được phản hồi lỗi.
