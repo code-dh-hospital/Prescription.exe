@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1208.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612080-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612080-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612080-NasDHSolutions.json)</sup></sup></sub>
+- 🐛: [HosPre.DataAccess] Lấy lại chẩn đoán cũ (F6) mất chẩn đoán phụ bác sĩ nhập tay; nay giữ tên chuẩn theo mã ICD (LOI#1017) và nối thêm chẩn đoán tự nhập.
+- 🐛: [DH.ReportCLS] Xem KQ xét nghiệm chậm 5–15 giây / phiếu do mỗi phiếu gọi dịch vụ ký số (`cks.url`) dù chưa bật ký số kết quả CLS; nay chỉ gọi khi `cks.ketquacls` = 1|2 (~0,8–1,7 giây / phiếu).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1078 (Phân tích và triển khai: https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/pulls/468)
+- 📗: [Tổng hợp DLL liên quan] HosPre.DataAccess (KhamBenhAdapter.GetChanDoanCu / GetChanDoanCuBa), DH.ReportCLS (9 phiếu kết quả XN `KetQua/XN`). Không thay đổi cấu trúc CSDL. Tài liệu: [Mo-ta-yeucau-1078-toc-do-tra-ket-qua-cls-chan-doan-cu.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/CHANDOANHINHANH/Mo-ta-yeucau-1078-toc-do-tra-ket-qua-cls-chan-doan-cu.md) ([Local Relative](../../Mo-ta-he-thong/CHANDOANHINHANH/Mo-ta-yeucau-1078-toc-do-tra-ket-qua-cls-chan-doan-cu.md))
+- 📕: Prescription -> Khám bệnh / Bệnh án ngoại trú -> F6 lấy lại chẩn đoán cũ; Khám bệnh -> Kết quả xét nghiệm.
+![Prescription: Kq X.Nghiệm hiện phiếu ngay (sau sửa)](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-1078/debug-image-yeucau1078-prescription-kqxn.gif)
+
 ## [v.3.26.1207.6]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612076-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612076-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612076-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Build và phát hành đồng bộ `Prescription.exe` với bộ thư viện QĐ 3556 mới (`OTH.Entity`, `DH.PublicCLS`, `OTH.Adapter`, `DH.ThongTinKSK`, `DH.EMR`).
 - 🐛: Không.
