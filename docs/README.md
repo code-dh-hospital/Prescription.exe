@@ -6,6 +6,12 @@
 
 #
 
+## [v.3.26.1214.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612143-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612143-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612143-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Tách độc lập coBADT và cks.url tại FrmTKBANTYHCT.cs; bổ sung DHEmrContext đầy đủ cho BANT Chung, YHCT, PHCN, RHM, Giấy ra viện BANT và đồng bộ gói thư viện lõi EMR/SOHOA (#1108, #1109, #1110)
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1108
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1109
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1110
+
 ## [v.3.26.1214.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612142-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612142-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612142-NasDHSolutions.json)</sup></sup></sub>
 - ✨: [Prescription, HosPre.DataAccess, OTH.Adapter] Đồng bộ lưu `txtHoibenh` vào `khambenh.lydo` (BANT ngày) và `bnnoitru.lydovv` (BANT cuối đợt, không ghi đè rỗng) ngay sau khi `UpdateNgoaiTru` thành công; áp dụng đồng nhất `AGiamDinh.MergeChanDoanDauTien(...)`, reset `this.chandoanCu` khi chuyển bệnh nhân (`beginKham`, `btnTroVe_Click`, `khamTiep`, `dgDSBenhNhan_SelectionChanged`) và cập nhật `this.chandoanCu` sau khi lưu trên `FrmKhamBenh`, `FrmBenhAnNgoaiTru`, `FrmBANTChung`, `FrmBANTPHCN`, `FrmBANTRHM`, `FrmBANTTMH`, `FrmBANTYHCT` và `ChanDoanVaoEditControl`.
 - 🐛: Khắc phục triệt để lỗi thẻ số 22 XML1 (`LY_DO_VV`) trên BANT lấy nhầm `Diễn biến` thay vì `Hỏi bệnh`, lỗi `CHAN_DOAN_VAO` (`psdangky.chandoan_dautien`) nhân lặp x2..x21 lần khi chỉnh/lưu liên tiếp, và lỗi rò rỉ `chandoanCu` sang bệnh nhân kế tiếp trên `FrmKhamBenh`.
