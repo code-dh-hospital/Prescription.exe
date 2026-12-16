@@ -6,6 +6,28 @@
 
 #
 
+## [v.3.26.1216.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612162-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612162-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612162-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ biên dịch phát hành `Prescription.exe` liên kết với bản `XtraRPT.dll` (`3.26.1216.2`) và `OTH.XForms.dll` (`1.26.1216.1`) mới nhất trên `dhlibraries`.
+- 🐛: Khắc phục lỗi CI build `Prescription.exe` (`dhlibraries#12100` - `CS0234: The type or namespace name 'PrintSign' does not exist in the namespace 'XtraRPT'`) sau khi `XtraRPT.dll` đã được xuất bản thành công lên `dhlibraries`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1019#issuecomment-56370 (hdhiswork/YEUCAU#1019)
+- 📗: Bổ sung cột `current.bnnoitru.manv_truongkhoa_giayravien` (`character varying(20)`). Mô tả: [Mo-ta-CV3220-cap-nhat-nguoi-dai-dien-giay-ra-vien.md](../../Mo-ta-he-thong/BHXH/Mo-ta-CV3220-cap-nhat-nguoi-dai-dien-giay-ra-vien.md)
+- 📕: Prescription -> Tổng kết BANT (`FrmTKBANTChung`) -> chọn Người đại diện / Trưởng khoa và in / trình ký số Giấy ra viện.
+
+## [v.3.26.1216.1]()
+- ✨: Bổ sung cụm chọn **Trưởng khoa** (`txtMaTruongKhoa`, `txtTenTruongKhoa`) trên `FrmTKBANTChung` dùng `F2` / `Enter` mở `DanhMucV2.FrmChonV1` (`NguoiDaiDien.ChonTruongKhoa`), cho phép chỉnh Người đại diện & Trưởng khoa trên bệnh án đã kết thúc điều trị mà không cần trả về điều trị (khóa khi hồ sơ đã gửi CV 3220), lưu `manv_truongkhoa_giayravien`, bổ sung bảng `TruongKhoa` (3 cột) cùng 3 tham số (`manv_truongkhoa`, `truongkhoa`, `truongkhoadt`) và ký số (`SIGN3`).
+- 🐛: Khắc phục phản hồi Tester lần 1 (#56370) trên `FrmTKBANTChung`, đồng bộ `NguoiKyTheoThuTu[3]` cho `SIGN3` và đảm bảo `FrmNgoaiTruChung_Load` luôn nạp mới trạng thái `tabTongKet` (`bChiChinhNguoiKy`) khi tái sử dụng form singleton giữa bệnh án cũ và bệnh án mới kết thúc điều trị.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1019#issuecomment-56370 (hdhiswork/YEUCAU#1019)
+- 📗: Bổ sung cột `current.bnnoitru.manv_truongkhoa_giayravien` (`character varying(20)`). Mô tả: [Mo-ta-CV3220-cap-nhat-nguoi-dai-dien-giay-ra-vien.md](../../Mo-ta-he-thong/BHXH/Mo-ta-CV3220-cap-nhat-nguoi-dai-dien-giay-ra-vien.md)
+- 📕: Prescription -> Tổng kết BANT (`FrmTKBANTChung`) -> tại ô `Người đại diện` / `Trưởng khoa`, bấm `F2` hoặc `Enter` để chọn, bấm Lưu để ghi nhận vào CSDL.
+
+## [v.3.26.1216.0]()
+- ✨: Tích hợp Nền tảng Nút In & Ký số Hợp nhất (Phase 3 Pilot) trên `FrmCanLamSang` (nút `btnInan`, hỗ trợ `AutoSignOnSave`, Smart Reprint SHA-256, `▸ Xem lại các file đã ký số...`, `✕ Hủy ký số DH EMR`, cấu hình Admin-Only) và `FrmRaToa` (nút `btnInChiTiet`); chuẩn hóa nhãn `"Ký số Softdream"` → `"In - Ký số"` trong `FrmPhauThuat`.
+- 🐛: Dứt điểm Item `#104` trên `FrmCanLamSang`: khi lưu bổ sung CLS mới, tra cứu lô `current.uuid_state` (~1ms) để bỏ qua hoàn toàn các phiếu cũ đã ký và chỉ mở ký đúng phiếu mới phát sinh.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/194
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1122
+- 📗: Zero-DDL 100%: dùng `current.coderun` (`print_sign_unified_option`) và `current.uuid_state` (không thêm bảng/cột).
+- 📕: Thực hiện theo mô tả [NỀN TẢNG NÚT IN & KÝ SỐ HỢP NHẤT (ZERO-DDL) VÀ CHUẨN HÓA PHIẾU KẾT QUẢ CHỨC NĂNG HÔ HẤP TỰ THIẾT KẾ](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Chu-ky-so/Mo-ta-tolaptrinh-194-nen-tang-in-kyso-hop-nhat.md). ![E2E PKPN 4-Panel](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-194/202612150842-100_e2e_194_pkpn_full_4panel.png) ![Admin vs User RBAC](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-194/202612150910-104_e2e_194_pkpn_admin_vs_user_dropdown_zoom.png)
+
 ## [v.3.26.1215.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612152-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612152-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612152-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Đồng bộ bản phát hành `DH.ThongTinKSK.dll v1.26.1215.0` (TOLAPTRINH#196 · Hướng R2) cho phân hệ Khám bệnh Ngoại trú (Prescription.exe): thiết kế lại giao diện `FrmThongTinSKSS` (Hồ sơ SKSS/BMTE E-MCH V1.15) bằng DevExpress `LayoutControl` v17.1 (`LayoutMode.Table`), tách khung Xem trước XML vào Tab 7 (`7. Nhật ký & Xem XML`) và chuẩn hóa khung vỏ 3 tầng (`tblRoot`: `AutoSize` / `100%` / `AutoSize`) với thanh nút đáy cố định tự căn gọn `<= 94% WorkingArea` độc lập mọi độ phân giải (`1024×768` đến `1920×1080`, DPI `125%–150%`).
 - 🐛: Khắc phục triệt để lỗi `FrmThongTinSKSS` tràn đáy/che khuất thanh nút chức năng ở màn hình `1366×768`, `1280×720`, `1024×768` và DPI cao; đồng bộ ẩn/hiện `ApplyTreSoSinhRules` (Tab 3) bằng `LayoutVisibility` chống nhãn mồ côi; bảo toàn 100% 106 trường nhập liệu, kiểm tra ràng buộc và cấu trúc XML E-MCH V1.15.
