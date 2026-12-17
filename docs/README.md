@@ -6,6 +6,27 @@
 
 #
 
+## [v.3.26.1217.8]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612178-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612178-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612178-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đồng bộ phát hành `Prescription.exe` tích hợp bộ DLL 0-DDL mới (`OTH`, `DH.ChuKySo`, `XtraRPT`), truyền `module`/`version` vào `DHEmrContext`; bổ sung `ShowPdfSignVerificationForm + DHEmrContext` cho **Trang bìa** (`inTrangBia`) và **Phần III: Tổng kết BANT** (`inTongKetBANT` — `Prescription_TKBANgoaiTruChung`) trên `FrmTKBANTChung.cs`; tích hợp Nền tảng Nút In & Ký số Hợp nhất (`TOLAPTRINH#194`) cho `FrmTKBANTYHCT.btnInTK`, `FrmTKBANTChung.btnInTK` và `FrmTKBANTChung.btnLapHoSo`.
+- 🐛: Gắn `IsHoSoEmr = 1` cho `Prescription_GiayRaVien` trên `FrmTKBANTYHCT.cs` để chạy đúng **Phương án A** trình ký tuần tự.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1108
+- 📗: Không thay đổi cấu trúc CSDL (Zero-DDL). Mô tả: [Mo-ta-yeucau-1108-1109-1110-chuan-hoa-trinh-ky-so-hoa-emr.md](../../Mo-ta-he-thong/EMR/Mo-ta-yeucau-1108-1109-1110-chuan-hoa-trinh-ky-so-hoa-emr.md)
+- 📕: E2E trên `Prescription.exe` (`yhct_ct_full`) xác nhận BANT Ngoại trú YHCT 4 phần (`FrmTKBANTYHCT`), BANT Ngoại trú chung (`FrmTKBANTChung`) và Giấy ra viện Ngoại trú PA A hoạt động thông suốt, SQL Trace `xtrareports_emr` = 0.
+![YEUCAU #1108 TC-02 BANT YHCT 4 phần](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1108/202612170339-229_debug-image-emr-1108-tc02-bant-yhct-4phan.png)
+![YEUCAU #1108 TC-03 BANT Ngoại trú chung](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1108/202612170339-230_debug-image-emr-1108-tc03-bant-chung.png)
+![YEUCAU #1108 TC-05 Giấy ra viện Phương án A](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1108/202612170339-231_debug-image-emr-1108-tc05-giayravien-trinhky-pa-a.png)
+![YEUCAU #1108 TC-06B/C/D Tích hợp #194 trên Treatment, DH.EMR & Prescription](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1108/202612170903-263_composed_horizontal_1797498214427.png)
+
+## [v.3.26.1217.8]()
+- ✨: Bổ sung `ShowPdfSignVerificationForm` + `DHEmrContext` (`IsHoSoEmr = 1`, `BA_NGOAI_TRU`, `Module`/`Version`) cho **Trang bìa** (`inTrangBia(bool kySo = false)` với `PhanHoSo = "TRANG_BIA"`, `hoSoKySo` gọi `inTrangBia(true)`) và **Phần III: Tổng kết BANT** (`inTongKetBANT` — `Prescription_TKBANgoaiTruChung`, `PhanHoSo = "PHAN_3"`) trên `FrmTKBANTChung.cs`.
+- 🐛: Hoàn thiện đồng bộ đầy đủ 3 phần BANT Ngoại trú chung (Trang bìa, Phần I, Phần III Tổng kết) và Giấy ra viện Ngoại trú (`Prescription_GiayRaVien`) theo chuẩn 0-DDL và Phương án A trình ký tuần tự.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1108
+- 📗: Không thay đổi cấu trúc CSDL (Zero-DDL). Mô tả: [Mo-ta-yeucau-1108-1109-1110-chuan-hoa-trinh-ky-so-hoa-emr.md](../../Mo-ta-he-thong/EMR/Mo-ta-yeucau-1108-1109-1110-chuan-hoa-trinh-ky-so-hoa-emr.md)
+- 📕: E2E trên `yhct_ct_full` xác nhận `FrmTKBANTYHCT` (4 phần), `FrmTKBANTChung` (Trang bìa + Phần I + Phần III Tổng kết) và Giấy ra viện Ngoại trú hoạt động ổn định.
+![YEUCAU #1108 TC-02 BANT YHCT 4 phần](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1108/202612170339-229_debug-image-emr-1108-tc02-bant-yhct-4phan.png)
+![YEUCAU #1108 TC-03 BANT Ngoại trú chung](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1108/202612170339-230_debug-image-emr-1108-tc03-bant-chung.png)
+![YEUCAU #1108 TC-06B/C/D Tích hợp #194 trên Treatment, DH.EMR & Prescription](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1108/202612170903-263_composed_horizontal_1797498214427.png)
+
 ## [v.3.26.1217.7]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612177-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612177-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612177-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Chuẩn hóa thao tác đóng popup Janus `UIContextMenu` (`Chỉnh ▾`) kết hợp `BeginInvoke` và khóa chống click đúp (`_isOpeningEmrPaper`) trong `FrmNhapVien.btnBieuMauBadtDong_Click` trước khi mở `EmrPaperLauncher.OpenForm` (`DH.XML4750`).
 - 🐛: Sửa lỗi popup menu `Chỉnh ▾` bị kẹt nổi `TopMost` che đè lên vùng nút `Ký số EMR` / `Đóng (Esc)` của `FrmEmrPaperHost` và ngăn mở trùng 2 cửa sổ khi nhấn đúp nhanh; kế thừa state machine `View`/`New`/`Edit` đồng bộ chuẩn `FrmRaToa` từ `DH.XML4750`.
