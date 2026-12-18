@@ -6,6 +6,19 @@
 
 #
 
+## [v.3.26.1218.11]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326121811-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326121811-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326121811-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Truyền `ngoaiTruFlag = 0` khi mở `EmrPaperLauncher.OpenForm(...)` từ `FrmNhapVien.cs` đối với bệnh nhân đã có `maba` nội trú.
+- 🐛: Khắc phục lỗi lưu `ngoaitru = 1` và gửi sai `loai_hoso_kcb` khi lập phiếu `EmrPaper` từ màn hình Nhập viện.
+- ☑: [TOLAPTRINH#216](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/216)
+- 📗: Không thay đổi DDL (0-DDL); đồng bộ bộ mẫu `EmrPaper` Đợt 1 & Đợt 2 qua SQL 1-shot.
+- 📕: Tài liệu đặc tả: [Mo-ta-emr-paper-va-5-mau-ho-so-cam-ket-216.md](../../Mo-ta-he-thong/EMR/Mo-ta-emr-paper-va-5-mau-ho-so-cam-ket-216.md)
+![E2E EmrPaper & GDSK-01](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-216/202612181332-448_e2e-216-emrpaper-gdsk-pkvv.png)
+---
+- ✨: Nối luồng ký số DH-EMR khi có `cks.url` cho nút `btnInan` trên `FrmPhauThuat` (`PHIEU_PHAUTHUAT_THUTHUAT`), `btnPhieuTheoDoiTT32` trên `FrmQTDieuTri` (`PHIEU_DIEUTRI`), `PrintPhieuCongKhaiTT50` trên `FrmBenhAnNgoaiTru` (`PHIEU_CONG_KHAI_THUOC` / `PHIEU_CONG_KHAI_DICH_VU`), và chuẩn hóa `MaPhieu` Giấy ra viện trên `FrmTKBANTYHCT`.
+- ☑: [TOLAPTRINH#215](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/215)
+- 📕: Tài liệu đặc tả: [Mo-ta-ky-so-emr-phieu-dieu-tri-loi-215.md](../../Mo-ta-he-thong/DH-EMR/Mo-ta-ky-so-emr-phieu-dieu-tri-loi-215.md)
+![E2E Ngoại trú & BANT (TC-01, TC-02, TC-04a, TC-05a)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-215/202612181233-432_debug-image-prescription-phieudieutriloi-pttt-todieutri-v3.png)
+
 ## [v.3.26.1218.10]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326121810-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326121810-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326121810-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Nối luồng ký số DH-EMR khi có `cks.url` cho nút `btnInan` trên `FrmPhauThuat` (`PHIEU_PHAUTHUAT_THUTHUAT`), `btnPhieuTheoDoiTT32` trên `FrmQTDieuTri` (`PHIEU_DIEUTRI`), `PrintPhieuCongKhaiTT50` trên `FrmBenhAnNgoaiTru` (`PHIEU_CONG_KHAI_THUOC` / `PHIEU_CONG_KHAI_DICH_VU`), và chuẩn hóa `MaPhieu` Giấy ra viện trên `FrmTKBANTYHCT`.
 - ☑: [TOLAPTRINH#215](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/215)
