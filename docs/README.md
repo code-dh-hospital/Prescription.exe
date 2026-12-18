@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1218.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612185-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612185-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612185-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Đấu nối `FrmQTDieuTri` (`Prescription_PhieuTheoDoiDieuTri`) qua `ShowPdfSignVerificationForm` + `DHEmrContext` (`PHIEU_DIEUTRI`, `BA_NGOAI_TRU`, `IsHoSoEmr = 1`).
+- 🐛: Đảm bảo Phiếu theo dõi điều trị ngoại trú/BANT được số hóa tự động lên kho DH.HIS EMR.
+- ☑: [YEUCAU #1109](https://i.dh-his.com/hdhiswork/YEUCAU/issues/1109)
+- 📗: Không thay đổi DDL/CSDL (`0-DDL`).
+- 📕: Khi nhấn `Phiếu theo dõi` trên `FrmQTDieuTri`, hệ thống mở `[Số hóa DH.HIS EMR] - Phiếu theo dõi điều trị` (`SOHOA`). ![TC-02](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1109/202612180737-369_tc02-bant-phieutheodoi-masked-v2.png)
+
 ## [v.3.26.1218.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612184-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612184-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612184-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Mở rộng đồng nhất chức năng **"Điền mặc định / Đặt làm mặc định"** (`LibraryApp.ClsGiaTriMacDinh` PA2 Zero-DDL: cụm nút `[Điền mặc định][▼]`, phân tầng 3 cấp `Phòng > Khoa > Toàn viện`, phân quyền 2 tầng Admin hệ thống / Quản trị phân hệ, `XMsgBox` chi tiết theo Tab, Nhật ký Delta, Snapshot 4 lớp, ETag inline `0` de-TOAST, Dual-Read Fallback) sang toàn bộ **10 form Bệnh án Ngoại trú (BANT) còn lại** (`BantDefaultHelper.GanNutGiaTriMacDinhBant` & `DanhDauKhongMacDinh`):
   - Nâng cấp đồng nhất 3 form `YEUCAU#1023`: `FrmTKBANTRHM` (`21`), `FrmTKBANTYHCT` (`26`/`28` — 5 tab), `FrmTKBANTPHCN` (`29`/`9` — 3 tab).
