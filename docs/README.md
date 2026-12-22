@@ -6,6 +6,15 @@
 
 #
 
+## [v.3.26.1222.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612222-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612222-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612222-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Tích hợp Nền tảng Nút In & Ký số Hợp nhất (`TOLAPTRINH#194`) lên nút `In phiếu kết quả` (`btnInKetQua`) của `FrmKhamSucKhoe_HoaHao` (`FunctionKey: Prescription.FrmKhamSucKhoe_HoaHao.KetQuaKSK`); hỗ trợ `In trực tiếp` qua `DxPdfPrintHelper17` (đầy đủ ép khổ A4/A5, Fit, phạm vi trang, máy in) ngay tại `HosPre.Reports/ClsIn.cs` (`PrintKskPreviewOrDirect` -> `Xtra.ShowPdfSignVerificationForm`), `0` dòng đụng `XtraRPT`.
+- 🐛: Truyền đúng `DepartmentCode` thực tế (`FrmMain.strMaDonVi`) thay vì để mặc định `"30"` khi ký số DHS trên `FrmKhamSucKhoe_HoaHao` (`kysoKSK_EMR`); giữ nguyên 100% nút & menu cũ khi chưa bật cấu hình `print_sign_unified_option` trong `current.coderun`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/932
+- 📗: Zero-DDL 100% (tái sử dụng `current.coderun` `code = 'print_sign_unified_option'` và `current.uuid_state`).
+- 📕: `Mo-ta-he-thong/Chu-ky-so/Mo-ta-yeucau-932-ksk-unified-print-sign.md`
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-932/debug-image-othxforms-xfrmprintsignconfig-ksk.png)
+![](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-932/debug-image-prescription-frmkhamsuckhoe-unified-before-after.png)
+
 ## [v.3.26.1222.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612221-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612221-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612221-NasDHSolutions.json)</sup></sup></sub>
 ﻿- 🐛: Đồng bộ logic xác định MA_DOITUONG_KCB theo QĐ 3276/QĐ-BYT từ OTH.Adapter (XML4750_MA_DOITUONG_KCB_QD3276): thêm Guard không BHYT (trừ thẻ tạm 	hetam = 1), đưa 10 và nhóm không phải tự đến (1.2 -> 1.1 -> 1.3 -> 1.4 -> 1.5 -> 1.7) lên trước nhóm tự đến (1.16/1.17 -> 1.13/1.14/1.18 -> 1.11 -> 1.12 -> 1.15 -> 3.6 -> 3.2 -> 3.3), dùng IsNoiTruThuc() cho 1.15/3.6/3.2, và cache in-memory 5 tham số current.system.
 - ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1143
