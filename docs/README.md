@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1225.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612252-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612252-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612252-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Giữ nguyên nhánh `|3|4|` truyền `pPttt = true` (xét cả phiếu phẫu thuật/thủ thuật) tại `FrmRaToa.cs:3636`.
+- 🐛: Sửa nhánh `|1|2|` tại `FrmRaToa.cs:3630` từ `pPttt = true` thành `pPttt = false` (chỉ bắt CLS chưa `dath = 1` theo đúng ý nghĩa `ChiDinhCLSAdapter.ktClsThucHien`).
+- ☑: [TOLAPTRINH#247](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/247)
+- 📗: Không thay đổi cấu trúc CSDL.
+- 📕: Mô tả chi tiết: [Mo-ta-tolaptrinh-247-lis-pacs-xml3-fratoa-noitru.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/CHANDOANHINHANH/Mo-ta-tolaptrinh-247-lis-pacs-xml3-fratoa-noitru.md). E2E MCP (`dbtracu_112026:5433`, 0% PII, HTTP 200): ![tolaptrinh-247-e2e-fratoa-ppppp](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-247/202612241151-577_tolaptrinh-247-e2e-fratoa-ppppp.png)
+
 ## [v.3.26.1225.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612251-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612251-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612251-NasDHSolutions.json)</sup></sup></sub>
 ## YEUCAU #1151 (KT1 #69103) — Xóa giờ tổng kết khi mở khóa trùng giờ & tự set lại khi XN kết thúc khám lại (check ký số BAĐT)
 - ✨: Khi bật tùy chọn `khambenh_option` (`BantNgayDongBoGioKetThucTuKham = true`) trên **BANT thanh toán ngày** (`bant = 1, namvien = 0, maba LIKE 'N%', xoa = 0`):
