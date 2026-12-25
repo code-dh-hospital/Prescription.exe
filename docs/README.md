@@ -6,6 +6,13 @@
 
 #
 
+## [v.3.26.1225.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612253-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612253-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612253-NasDHSolutions.json)</sup></sup></sub>
+- ✨: Tổng hợp bản phát hành `Prescription.exe` kèm `Utilities.dll` (`v.1.26.1225.3`, commit `36fee09`) bổ sung `ClsKhamCls.ApplyViewerHostOverride` cho `ReadHL7PACS_Savina`.
+- 🐛: Khắc phục nút `Xem KQ PACS` (`FrmKhamBenh.btnXemPACS_Click`) mở IP thay vì tên miền cấu hình trong `ha.server_link_viewer`; chỉ thay `scheme://host[:port]`, giữ nguyên 100% `Path`, `Query` (`/view-images-h` & `his_code=0`) và `Fragment`, bảo toàn hành vi cũ khi tham số trống/không hợp lệ.
+- ☑: Orca Item #258 (PKĐK Phương Nam `96148` — Savina PACS viewer host override)
+- 📗: Zero-DDL 100%, không thêm SQL mới.
+- 📕: Kiểm chứng 36/36 unit+loopback E2E PASS, 0 ảnh WinForms S3 (0% PII).
+
 ## [v.3.26.1225.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612252-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612252-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612252-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Giữ nguyên nhánh `|3|4|` truyền `pPttt = true` (xét cả phiếu phẫu thuật/thủ thuật) tại `FrmRaToa.cs:3636`.
 - 🐛: Sửa nhánh `|1|2|` tại `FrmRaToa.cs:3630` từ `pPttt = true` thành `pPttt = false` (chỉ bắt CLS chưa `dath = 1` theo đúng ý nghĩa `ChiDinhCLSAdapter.ktClsThucHien`).
