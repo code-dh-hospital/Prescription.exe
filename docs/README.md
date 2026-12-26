@@ -6,6 +6,30 @@
 
 #
 
+## [v.3.26.1227.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612270-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612270-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612270-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Mục đích:** Vá trọn bộ **6 lỗi** liên quan tới kết quả CĐHA/Nội soi và phiếu PTTT trên `Diagnose`: (1) `Hủy KQ` mất dòng trên danh sách chờ hủy, (2) khóa nút `Xem KQ` ngoài danh sách sau khi hủy phiếu PTTT, (3) `Prescription`/`Treatment` xóa lọt chỉ định CLS đã có kết quả, (4) in/ký số mẫu `06/BV-02` / `01/BV2` rơi về tài khoản `00`, (5) chặn `Chỉnh`/`Hủy` khi người lập phiếu lệch bác sĩ trực/người lưu KQ/ê kíp/Admin (**Mức B**), và (6) mất `Mã máy` (`phauthuat.mamay`) trên phiếu PTTT tự sinh.
+- **Phạm vi ảnh hưởng & an toàn:** Áp dụng cho `Diagnose`, `Prescription`, `Treatment`. Bảo toàn đầy đủ khóa phiếu `01/BV`, chặn người ngoài khoa không thuộc ê kíp/Admin, và giữ nguyên hành vi reset `dath = 0` đối với chỉ định `PT/TT` thuần (không có kết quả CĐHA/Nội soi).
+- **Cấu hình & tham số:** Không cần bật/tắt tham số mới.
+- **CSDL:** `Zero-DDL` (không yêu cầu chạy script SQL, tương thích PostgreSQL `9.4+`).
+- **Phiên bản phần mềm tương thích (PR #828 / `dfb0fccd2`):** `DH.DALCLS v3.26.1227.0`, `HosPre.DataAccess v1.26.1227.0`, `Utilities.Executable v1.26.1227.0`, `Diagnose v3.26.1227.0`, `Prescription v3.26.1227.0`, `Treatment v4.26.1227.0`.
+- **Tài liệu:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki).
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Prescription | HosPre.DataAccess | DH.DALCLS | Utilities.Executable] Phát hành `Prescription.exe v3.26.1227.0` triển khai `PA 1` (PR #828 / `dfb0fccd2`): cập nhật `Forms/FrmCanLamSang.cs` truyền đúng ngày chỉ định `dNgaycls` vào `KtClsDangThucHien` đồng bộ với `HosPre.DataAccess v1.26.1227.0`.
+- 🐛: Chặn xóa lọt chỉ định CLS đã có kết quả CĐHA/Nội soi trong `Prescription` (kể cả sau khi hủy phiếu PTTT), đồng thời bảo toàn `LOI#1089` (chỉ định lặp mã khác ngày trên KSK HĐ).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/250
+- 📗: Zero-DDL — không thay đổi cấu trúc CSDL, tương thích PostgreSQL `9.4+`. Đã kiểm chứng `EXPLAIN (ANALYZE, BUFFERS)` dùng **Index Scan** (không `Seq Scan`) trên `pkpn_26122026_full` (`28.52 GB`), `pknp_26122026_full` (`39.03 GB`) và kế hoạch hợp lệ trên PG `9.4.26` (`an_thotnot_chuyenphong_25112025`).
+- 📕: Kiểm chứng E2E WinForms thật (`dh-his-bridge`, `eInvoiceMode=block`, `blockSigning=true`, `0% PII`, PR #828 / `dfb0fccd2`, review độc lập `0 P0 / 0 P1`, **3/3 ảnh S3 HTTP 200**):
+  1. ![Lỗi 1, 2, 3 — Hủy KQ, nút Kết quả, chặn xóa Prescription/Treatment](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-289/202612261604-292_item289_sheet1_loi1_loi2_loi3.png)
+  2. ![Lỗi 4, 6 — In/ký số 06/BV-02 chọn đúng 607 và hiện Mã máy](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-289/202612261604-293_item289_sheet2_loi4_loi6_preview.png)
+  3. ![Lỗi 5 Mức B — Phân quyền Chỉnh/Hủy và kiểm chứng 96152](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-289/202612261604-294_item289_sheet3_loi5_mucB_and_96152.png)
+
 ## [v.3.26.1226.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612262-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612262-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612262-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Triển khai tính năng **Bệnh án mẫu ngoại trú YHCT (PA 2 — `current.bant_mau`)** & **Trình thiết kế / áp dụng trực quan bằng `XtraReport`** (100% DevExpress v17.1): quản lý đa mẫu Toàn viện + Cá nhân BS (`FrmBantMauDesigner`, `FrmBantMauPicker`, `FrmBantMauPickPatient`), nút `Bệnh án mẫu` trên cả **`FrmTKBANTYHCT` (đầy đủ 47/47 trường)** lẫn **`FrmBANTYHCT` (nhận viện 12/47 trường giao nhau, mặc định xem trước Tờ I `19/BV-01`)**, `cboLoaiHsbaBant` trên `FrmKhamBenh` lấy động từ `EnumMauBenhAn`, thanh công cụ `DocumentViewerBarManager` (khóa Print/Export ở preview mẫu), `Xem đầy đủ (F11)`, lưu layout splitter, và **Hướng dẫn từng bước dạng Spotlight Overlay (`F1`) + `SuperToolTip`** (`BantMauGuideTour`). Công tắc bật/tắt tập trung fail-closed tại `HospitalAdmin` → Tab `Khám bệnh` (`current.coderun`, `code='khambenh_option'`, mặc định TẮT). Giữ nguyên 100% `ClsGiaTriMacDinh` (PR #703).
 - 🐛: Vá tự cấp `txtSoLuu` (`GetSoLuuTru()`) khi áp mẫu `tabTongKet` (`ba.soluutru=2`, chống cấp trùng số lưu khi đã có số), vá mất dữ liệu chưa lưu khi chuyển tab trên `FrmTKBANTYHCT` (`_bantMauDirtyTabs`), vá fail-closed audit `WriteNhatKy`, cô lập mẫu cá nhân tại SQL, đồng bộ `MaxLength` 255/500/1000 tránh lỗi PG `22001`, và chặn bật công tắc khi chưa có bảng `current.bant_mau`.
