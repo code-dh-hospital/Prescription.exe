@@ -6,6 +6,40 @@
 
 #
 
+## [v.3.26.1227.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612273-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612273-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612273-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Mục đích:** Hoàn thiện trải nghiệm sử dụng song song tab **Bệnh án ngày (Hồ sơ EMR)** và tab **Khám bệnh** truyền thống trên `Prescription.exe`: hiển thị rõ **Thông tin bệnh nhân 7 trường** ngay trên cây EMR trái, đồng bộ chính xác nhãn/combo chuyên khoa (**YHCT 26**, **RHM 21**, **Chung 20**), không cắt mép phải nút **`Rà soát <<SIGN>>`**, giữ nguyên 100% hành vi cũ của mọi nút trên tab **`Khám bệnh`** (không tự chuyển tab), và khôi phục đầy đủ nút **`Lưu` / `Bỏ qua`** kèm ẩn nút **`ESC`** trên cả 3 form **Phiếu khám bệnh vào viện**.
+- **Đường dẫn cấu hình bật/tắt (UI thực tế HIS → nghiệp vụ):**
+  1. **Mặc định sau cập nhật: TẮT (`false`)** — không làm thay đổi màn hình Khám bệnh của bệnh viện chưa bật.
+  2. Mở **`HospitalAdmin.exe`** (`v.3.26.1227.1`) → **`Cấu hình hệ thống`** → **`Cấu hình tùy chọn quản trị`** (`XFrmOptionAdmin`) → tab **`Khám bệnh`** → nhóm **`Hồ sơ Bệnh án ngày (EMR) tại màn hình Khám bệnh`** → **`Chỉnh`** → tick **`Bật hồ sơ Bệnh án ngày (EMR) tại màn hình Khám bệnh`** → **`Lưu`**.
+  3. Đóng và mở lại **`Prescription.exe`** (`v.3.26.1227.3`) → menu **`Khám bệnh`** (`FrmKhamBenh`).
+- **Thao tác từng bước trên UI thực tế (song song cũ & mới):**
+  1. **Tab `Khám bệnh`:** kể cả khi đã bật **`BatHoSoEmrTaiKhamBenh = true`**, bấm nút chính **`BA ngoại trú`** (và toàn bộ menu chuyên khoa `barhm`/`bayhct`/`bayphcn`/`batmh` cùng các nút `Tổng kết BA`, `Cấp toa`, `CLS - DV`, `Phẫu thuật`, `Nhập viện`, `Chuyển viện`, `Hội chẩn`, `Chỉnh chẩn đoán`, `Xem BHYT`, `In phiếu BHYT`) **vẫn chạy 100% luồng form cũ, KHÔNG tự nhảy tab**.
+  2. **Mở tab mới chủ động:** bấm thẳng tab **`Bệnh án ngày (Hồ sơ EMR)`** hoặc chọn mục phụ riêng trong menu **`BA ngoại trú ▼`** → **`"Mở trên tab Bệnh án ngày (Hồ sơ EMR mới)"`**.
+  3. **Tab `Bệnh án ngày (Hồ sơ EMR)` — đầu panel trái:**
+     - **Thẻ Thông tin bệnh nhân 7 trường:** **(1) Họ tên** (in đậm + `BN: <mabn>`), **(2) Giới tính**, **(3) Tuổi** (giải mã đúng đơn vị `Tuổi`/`Tháng`/`Ngày`/`Giờ`, không hiện chữ `dvTuoi`), **(4) Ngày sinh** (`dd/MM/yyyy`), **(5) Địa chỉ** (cắt `...` + tooltip đầy đủ), **(6) Đối tượng** (`BHYT`/`Thu phí`...), **(7) Thẻ BHYT** (mã thẻ + hạn hoặc `Không BHYT`). Tự cập nhật khi đổi bệnh nhân, đổi tab hoặc bấm **`Làm mới`**.
+     - **Tiêu đề & combo chuyên khoa:** luôn khớp 100% **`YHCT (26)` / `RHM (21)` / `Chung (20)`** với cây trái và tab phải; khóa combo nếu bệnh nhân đã có BA chuyên khoa khác ngoài `20/21/26`.
+     - **Nút `Rà soát <<SIGN>>`** (chỉ System Admin): hiển thị trọn vẹn nhãn và viền nút ở độ phân giải `1366x768` lẫn `1618x930 / 1920x1080`.
+  4. **Phiếu khám bệnh vào viện (`Chung 20`, `RHM 21`, `YHCT 26`):** ở trạng thái **`CHƯA NHẬP`**, khi bấm **`Chỉnh`**, khi thay đổi kích thước cửa sổ hoặc bật **`Toàn khung`**, thanh nút **`Lưu`** và **`Bỏ qua`** luôn hiển thị đầy đủ trên cùng (không bị co còn `24px` hay bị đè); nút **`ESC`** được ẩn và khóa khi nhúng để tránh đóng nhầm form.
+- **Yêu cầu CSDL:** **`Zero-DDL`** (tương thích PostgreSQL `9.4+`; không cần chạy script SQL Admin).
+- **Phiên bản tương thích đợt phát hành B4:** `OTH v1.26.1227.0`, `OTH.Adapter v1.26.1227.0`, `DH.XML4750 v1.26.1227.0`, `OTH.XForms.v.1.0 v1.26.1227.0`, `OTH.XForms v1.26.1227.0`, `XtraRPT v3.26.1227.0`, `HosPre.Reports v1.26.1227.0`, `HospitalAdmin v3.26.1227.1`, `Prescription v3.26.1227.3`.
+- **Tài liệu hướng dẫn:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Kham-benh-Ho-so-EMR-BANT-ngay-PR-814) | [HTML offline](https://i.dh-his.com/dh-assets/dh-huong-dan/raw/branch/main/guides/kham-benh/ho-so-emr-bant-ngay-pr-814.html)
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Prescription | `PR #832` (`0794d92ffb`)] Bổ sung **Thẻ Thông tin bệnh nhân 7 trường** (`pnlEmrPatientInfo`) ở đầu panel trái `UcEmrBantWorkspace`, chuyển bố cục `pnlLeftTop` sang `Dock=Top` (`Height=228`, `Panel1.MinSize=310`, `SplitterPosition=380`, `btnLamMoiCay.Width=60`), giữ nguyên 100% luồng cũ trên tab `Khám bệnh` (bổ sung mục phụ riêng `emr_bant_new` trong menu `BA ngoại trú ▼` khi bật Option mới).
+- 🐛: [Prescription | `TOLAPTRINH#277` · `Item #294`] (1) Sửa lệch nhãn/combo **`YHCT (26)` vs `RHM (21)`**: bỏ hardcode default `"26"`, bổ sung `DongBoHeaderVaComboChuyenKhoa()`, gắn `cboLoaiHsbaEmr.EditValueChanged`, bảo toàn guard reentrancy `prevGuard`, khóa combo `_coMahsbaDbKhongHoTro` và bỏ fallback sai `tendt` dân tộc ở `Đối tượng`; (2) Sửa cắt mép phải nút `Rà soát <<SIGN>>`; (3) Gỡ 3 redirect `MoTabEmrTuNutLapBenhAn` trong `FrmKhamBenh.baNgoaiTru` (`20`/`21`/`YHCT`); (4) Vá dứt điểm lỗi mất nút **`Lưu` / `Bỏ qua`** (`ControlButton.ThayDoiKichCo()` co `btnArray.Width` xuống `24px` khi `BtnThoatState = false` chạy sau `NapBenhNhan`) trên cả 3 form `FrmBANTChung`/`FrmBANTRHM`/`FrmBANTYHCT` (giữ `220–223px` + `BringToFront()` đủ ở `Thêm`/`Chỉnh`/`Resize`/`Toàn khung`), ẩn `btnESC` và guard `btnESC_Click` khi `CheDoNhungEmr = true` (không chạm `ControlButton.cs`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/277
+- 📗: Zero-DDL 100% (tương thích PostgreSQL `9.4+`, không sửa bảng, không thêm cột, không chạy script SQL).
+- 📕: Build Release sạch (`0` lỗi), review độc lập chỉ-đọc `PASS (0 P0 / 0 P1)` cả 2 vòng, hồi quy `BatHoSoEmrTaiKhamBenh=false` sạch, auto-rollback `coderun.khambenh_option` nguyên vẹn, `aliveCount=0`, **`3/3` ảnh E2E S3 (`HTTP 200`, `0% PII`)**:
+  - **[Hình 1] Thẻ Thông tin BN 7 trường (`YHCT 26` & `RHM 21`), đồng bộ chuyên khoa & nút `Rà soát <<SIGN>>` trọn viền (`1366x768`):** ![866_tolaptrinh277_emr_patient_card_yhct26_rhm21.png](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-277/202612270438-866_tolaptrinh277_emr_patient_card_yhct26_rhm21.png)
+  - **[Hình 2] Item #294 — Khôi phục nút `Lưu` & `Bỏ qua`, ẩn `ESC` trên `Chung (20)`, `RHM (21)`, `YHCT (26)` (`CHƯA NHẬP`):** ![867_item294_save_cancel_chung20_rhm21_yhct26.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-277/202612270438-867_item294_save_cancel_chung20_rhm21_yhct26.png)
+  - **[Hình 3] Tab `Khám bệnh` giữ nguyên 100% luồng cũ (không tự nhảy tab khi bật Option) & tab EMR rộng `1618x930` (`RHM 21`):** ![868_tolaptrinh277_legacy_kham_benh_no_redirect.png](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-277/202612270439-868_tolaptrinh277_legacy_kham_benh_no_redirect.png)
+
 ## [v.3.26.1227.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612272-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612272-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612272-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
