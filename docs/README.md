@@ -6,6 +6,83 @@
 
 #
 
+## [v.3.26.1227.12]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326122712-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326122712-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F326122712-NasDHSolutions.json)</sup></sup></sub>
+### [2026-12-27] TOLAPTRINH#244 — Phát hành `Prescription.exe` đồng bộ bộ DLL phân cấp người ký (`SignerScopes`)
+- ✨: Phát hành `Prescription.exe` đồng bộ `OTH.Entity`, `OTH.Adapter`, `OTH.XForms`, `XtraRPT`, `HosPre.Reports`, `DH.XML4750` cho luồng phân cấp người ký GCV/GRV.
+- ☑: [TOLAPTRINH#244](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/244)
+
+## [v.3.26.1227.11]()
+### [2026-12-27] TOLAPTRINH#244 (Đợt 2) — Kết nối `SignerScopes` Giấy ra viện BANT (`FrmTKBANTChung`, `FrmTKBANTRHM`, `FrmTKBANTYHCT`)
+- ✨: `Forms/FrmTKBANTChung.cs`, `Forms/FrmTKBANTRHM.cs`, `Forms/FrmTKBANTYHCT.cs`: tích hợp `PrintSignSignerResolver.ResolveOrPromptSigner` (Slot 2 `DaiDienTtdv` & Slot 3 `TruongKhoa`, tiêu đề phân biệt Slot, lưu `current.bnnoitru.manv_daidien_giayravien` & `manv_truongkhoa_giayravien` bọc guard `IsExistColumnInCurrent`, quy đổi `manv` qua `GetManvByTaikhoanlv`, giữ nguyên 100% luồng cũ khi chưa cấu hình).
+- ☑: [TOLAPTRINH#244](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/244) | [Đặc tả DH-02](https://github.com/code-dh-hospital/Mo-ta-he-thong/blob/main/Ky-so-EMR/Mo-ta-cau-hinh-phan-cap-nguoi-ky-giay-chuyen-vien-giay-ra-vien.md)
+---
+### YEUCAU #1153 (`#70735` / Item `#292` V2 — Phương án B, PR-ONLY, Zero-DDL)
+#### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Vị trí trên phần mềm (UI HIS):** `Prescription` → **Khám bệnh** → **BA ngoại trú** (`FrmBANTChung`, tùy chọn **Thanh toán theo đợt**) / **Bệnh án ngoại trú** (`FrmBenhAnNgoaiTru`).
+- **Mục đích:** Tự động khởi tạo an toàn (idempotent) 2 tham số hệ thống `bant.chuyenclsdathu_qr` và `bant.chuyenclsdathu_hddt` (mặc định `'0'`, `loai = 1`, `module = 4`) trong `current.system` khi mở `Prescription.exe`, đồng thời cập nhật diễn giải rõ ràng trên DB hiện hữu.
+- **Cách bật/tắt 2 công tắc (chỉ hiệu lực khi `bant.chuyenclsdathu = '1'`):**
+  - `bant.chuyenclsdathu_qr`: `'0'` (mặc định, chặn như cũ) / `'1'` (cho phép chuyển `QRCODE` và phiếu `thucthu_pay > 0` không gắn `pay_type`/`pay_payid`).
+  - `bant.chuyenclsdathu_hddt`: `'0'` (mặc định, chặn như cũ) / `'1'` (cho phép chuyển phiếu đã phát hành/đồng bộ HĐĐT).
+- **Chốt chặn cứng vẫn giữ nguyên:** Chặn **`POS`**, chặn **Thẻ KCB VietinBank** (`pay_type = '' AND pay_payid <> ''`), chặn **`hddt_thaythe <> 0`** ngay cả khi bật `_hddt = '1'`, và toàn bộ chốt kế toán/tài chính.
+- **CSDL:** `Zero-DDL` — chỉ khởi tạo/cập nhật mô tả `diengiai` 2 dòng cấu hình trong `current.system`, tương thích PostgreSQL `9.4+`.
+- **Phiên bản tương thích:** Bản PR-ONLY trên nhánh `yeucau-issue-1153-qr-hddt-bant` (`OTH.Adapter.dll`, `HosPre.DataAccess.dll`, `Prescription.exe`; chưa bump `AssemblyInfo`).
+- **Tài liệu:** Đồng bộ hướng dẫn tại [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki) khi phát hành chính thức.
+---
+#### Phần 2 — Chi tiết thay đổi
+- ✨: Đăng ký idempotent 2 tham số hệ thống độc lập `bant.chuyenclsdathu_qr` và `bant.chuyenclsdathu_hddt` (mặc định `'0'`, `loai = 1`, `module = 4`) trong `Prescription/Forms/FrmMain.cs` (`updCauTrucInit()` và đồng bộ mô tả trong `update_db()`).
+- 🐛: Đảm bảo `diengiai` không chứa dấu nháy đơn gây lỗi SQL `42601` khi `HeThongAdapter.InsThamSo` hoặc `UPDATE current.system` chạy lúc mở `Prescription.exe`; mô tả rõ phạm vi vẫn chặn cứng `POS`, Thẻ KCB VietinBank và `hddt_thaythe <> 0`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1153#issuecomment-70735 (hdhiswork/YEUCAU#1153)
+- 📗: Zero-DDL — chỉ khởi tạo/cập nhật 2 dòng cấu hình idempotent trong `current.system` (mặc định `'0'`), tương thích PostgreSQL `9.4+`. Tài liệu đặc tả: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/EMR/Mo-ta-yeucau-1153-pa-v4a-chuyen-cls-thuoc-bant.md
+- 📕: Kiểm thử V1 + V2 (`dh-his-bridge v3.31.2 · Skill: Synced`, `eInvoiceMode=block`, `blockSigning=true`, `allowedExternalCount=0`, `0% PII`, review độc lập V2 **`PASS: 0 P0 / 0 P1 / 3 P2`**, xác minh `updCauTrucInit()` tự chèn 2 dòng `bant.chuyenclsdathu_qr='0'` & `bant.chuyenclsdathu_hddt='0'` không lỗi `42601`, `TC-06` PASS live WinForms, `TC-09` `FrmBKThuChi` PASS `177` dòng `63,390,308đ`/`27,860,075đ`, issue Bridge `code-dh-hospital/dh-his-bridge#325`, **11/11 ảnh S3 HTTP 200**):
+  1. ![V1 Ma trận 4 trạng thái QR/POS & HĐĐT (TC-01..TC-04)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-292/202612270504-1152_item292_yc1153_70735_matrix_4states.png)
+  2. ![V1 TC-01 Default OFF chặn HĐĐT](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1146_tc01_default_off_block_hddt.png)
+  3. ![V1 TC-02 Bật riêng HĐĐT vẫn chặn QR/POS/Pay](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1147_tc02_hddt_on_qr_off_block_qr.png)
+  4. ![V1 TC-03 Bật riêng QR vẫn chặn HĐĐT](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1148_tc03_qr_on_hddt_off_block_hddt.png)
+  5. ![V1 TC-04 Bật cả 2 chuyển BANT thành công](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1149_tc04_both_on_transfer_success.png)
+  6. ![V1 TC-04b Danh sách BANT theo đợt chứa N2026149713](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1150_tc04b_bant_theodot_list_n2026149713.png)
+  7. ![V1 TC-05 Xóa BANT hoàn trả nguyên tử M1->M2](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1151_tc05_after_delete_bant_restored_m2.png)
+  8. ![V2 TC-06a Mặc định _qr=0 chặn phiếu thucthu_pay>0 không pay_type/pay_payid](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612270541-1153_capture_qa-yc1153-v2-tc06_1798350013708.png)
+  9. ![V2 TC-06b Bật _qr=1 chuyển thành công phiếu thucthu_pay>0 sang N2026150182](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612270541-1154_capture_qa-yc1153-v2-tc06_1798350036737.png)
+  10. ![V2 TC-06c Xóa N2026150182 hoàn trả nguyên tử M1->M2](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612270541-1155_capture_qa-yc1153-v2-tc06_1798350093000.png)
+  11. ![V2 TC-09 Đối soát FrmBKThuChi 177 dòng khớp 63,390,308đ / 27,860,075đ](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612270544-1156_capture_qa-yc1153-v2-rep_1798350264743.png)
+---
+---
+### [2026-12-27] TOLAPTRINH#244 (Đợt 1) — Ngoại trú GCV `FrmChuyenVien` phân cấp N người ký & lưu DB
+- ✨: `FrmChuyenVien.cs`: tích hợp `PrintSignSignerResolver` (5 tầng `SignerScopes`) khi Lưu (`btnLuu`), In thường (`btnInan`), Ký số DH EMR (`KySoGiayChuyenVien`) và Ký số DHS (`kysoGiayChuyenVienEMR`).
+- 📗: Tự động lưu `current.chuyenvien.manv_daidien_giaycv` (bọc guard `IsExistColumnInCurrent`) cả khi Lưu/In thường lẫn khi In - Ký số phục vụ xuất `XML13.MA_TTDV`. Script `UpdateStruc` PG 9.4+ (`draft-issue-244-my5feor7-7c1a`).
+- ☑: [TOLAPTRINH#244](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/244) | [Đặc tả DH-02](https://github.com/code-dh-hospital/Mo-ta-he-thong/blob/main/Ky-so-EMR/Mo-ta-cau-hinh-phan-cap-nguoi-ky-giay-chuyen-vien-giay-ra-vien.md)
+- 📕: **Bằng chứng E2E MCP (`dh-his-bridge`, 0% PII — TC1..TC7 PASS):**
+  - Ảnh phân cấp 5 tầng & `XFrmSelectSigner` (0% PII): ![Phân cấp 5 tầng & XFrmSelectSigner](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-244/202612270657-662_issue244_board1_config_select_signer.png)
+  - Ảnh chốt chặn CTS PDF & XML-only (0% PII): ![Chặn CTS PDF & XML-only](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-244/202612270657-663_issue244_board2_cts_guard.png)
+  - Ảnh chi tiết các bước (0% PII): [XFrmSignerScopesConfig Intersect](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-244/202612270725-668_capture_e2e-244-v5_1798356171536.png) · [XFrmSignerScopesConfig Tier 5](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-244/202612270657-654_capture_e2e-244-v2_1798353559346.png) · [XFrmSelectSigner đóng](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-244/202612270657-657_capture_e2e-244-v3_1798354009885.png) · [XFrmSelectSigner F4 dropdown](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-244/202612270657-658_capture_e2e-244-v3_1798354050534.png) · [Chặn thiếu CTS PDF (032)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-244/202612270657-652_capture_e2e-244-v2_1798353507681.png) · [Chặn XML-only CTS (059)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-244/202612270657-661_capture_e2e-244-v4_1798354419862.png) · [Cảnh báo .repx <<SIGN:032>>](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-244/202612270725-667_capture_e2e-244-v5_1798356063495.png) · [TC1/TC7 DB chưa UpdateStruc](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-244/202612270657-660_capture_e2e-244-tc7_1798354177500.png)
+  - Video E2E (0% PII): [Video E2E sạch PII (10.6s · 53 frames)](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-244/202612270725-665_video_e2e-244-v5_1798355869741.mp4)
+---
+### v.3.26.1227.10 — Hợp nhất Single Source of Truth 9 form BANT & `EmrEmbeddedPrintScope` (`TOLAPTRINH#277` · `Item #299`)
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Đường dẫn thao tác trên HIS:** `Khám bệnh` → tab **`Bệnh án ngày (Hồ sơ EMR)`** → chọn bệnh nhân BANT (`Chung 20` / `RHM 21` / `YHCT 26`) → thao tác trên 3 cửa vào: **(1)** nút **`In`** ở form cũ bên ngoài tab EMR, **(2)** nút **`In`** ở đáy form nhúng bên trong sub-tab **`Nhập liệu`**, **(3)** sub-tab **`Trang in / Ký số`** (và mục **`Phiếu gộp & Ký hàng loạt (PHIEU GOP)`**).
+- **Hành vi nghiệp vụ sau cập nhật:** Cả 3 cửa vào cùng chạy qua đúng 1 hàm **`In`** gốc của chính form nhập liệu → `XtraRPT._ShowPdfSignVerificationForm` trong `EmrEmbeddedPrintScope` (đồng nhất `UUID v7`, `MaPhieu`, `MauBieuMau`, danh sách người ký và tham số in). Khi mở xem **`Trang bìa hồ sơ`** (`SỐ HÓA`), hệ thống hiện nút **`Số hóa EMR`** chủ động thay vì gửi ngầm. Nút **`Từ chối`** gửi HTTP `POST /kyso` thật (`Action: TUCHOI`). Nút **`Ký BADT`** tự khóa khi hồ sơ chưa có đối tượng `dhsEmrHoSo`. Khung PDF nhúng `Dock = Fill` gọn sạch, ẩn ribbon/status bar và thanh `barDockControl*`. Mẫu báo cáo thiếu `<<SIGN>>` hoặc DB chưa có mẫu XML (như `Chung 20`) vẫn xem trước/in thường bằng mẫu mặc định, khóa các nút ký số và hiện cảnh báo **`THIẾU <<SIGN>>`** kèm nút **`Thiết kế & Chèn <<SIGN>>`** cho Quản trị.
+- **Cấu trúc CSDL & bật/tắt tính năng:** **Zero-DDL** (không thêm/sửa bảng, không cần chạy script SQL). Giữ nguyên cơ chế bật/tắt theo `current.coderun` (`code = 'khambenh_option'`, khóa `EmrBant.BatHoSoEmrTaiKhamBenh`): khi **tắt** (`false`), tab `Bệnh án ngày (Hồ sơ EMR)` ẩn hoàn toàn và luồng `DS Bệnh án ngày` cũ giữ nguyên 100%.
+- **Bảo toàn bản phát hành trước:** Giữ nguyên toàn bộ `PR #835` (`Prescription.exe v.3.26.1227.9`, `YEUCAU#1139`) và `PR #832..#838` (thẻ bệnh nhân 10 ô `TextEdit`, bỏ nút `Rà soát <<SIGN>>`, nút `Thiết kế` cạnh `Từ chối` chỉ dành cho System Admin, nút `Lưu`/`Bỏ qua` & ẩn `ESC`).
+- **Tài liệu hướng dẫn:** [Wiki Hồ sơ EMR BANT ngày](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Kham-benh-Ho-so-EMR-BANT-ngay-PR-814)
+| Repo | Phiên bản mới |
+| --- | --- |
+| `OTH.XForms.dll` | `v.1.26.1227.2` |
+| `XtraRPT.dll` | `v.3.26.1227.2` |
+| `HosPre.Reports.dll` | `v.1.26.1227.1` |
+| `DH.XML4750.dll` | `v.1.26.1227.1` |
+| `Prescription.exe` | `v.3.26.1227.10` |
+---
+### Phần 2 — Chi tiết thay đổi
+- 📌: Hợp nhất cả 9 form BANT (`Chung 20`, `RHM 21`, `YHCT 26`, `36/BV2`, `01/BV2`) qua duy nhất 1 đường ống `In` form gốc → `XtraRPT._ShowPdfSignVerificationForm` trong `EmrEmbeddedPrintScope`; đồng thời bảo toàn nguyên vẹn toàn bộ `PR #835` (`v.3.26.1227.9`, `YEUCAU#1139`) và `PR #832..#838`.
+- ✨: Xóa bỏ bộ dựng trùng (`TaoBaoCaoEmr`, `TaoBaoCaoTT32Emr`, `TaoBaoCaoCamKetEmr`, `TaoBaoCaoTheoSpec`, `TinhIdHoSoEmr`); thêm `ThucHienInEmr(...)` và sự kiện `YeuCauMoTrangInEmr` trên `FrmBANTChung`, `FrmBANTRHM`, `FrmBANTYHCT`, `FrmTKBANTChung`, `FrmTKBANTRHM`, `FrmTKBANTYHCT`, `FrmQTDieuTri`, `FrmPhauThuat`; cập nhật `UcEmrBantWorkspace`, `YhctFull`, `SignAudit` dùng `EmrEmbeddedPrintScope` (`EmbedIntoHost` / `CaptureForBatch` / `OnReportLoaded`) (`PR #840`).
+- 🐛: Sửa lệch `EnumMauBieuMauEMR` (`BA_YHCT` → `BA_NGOAITRU_YHCT`, `PHIEU_SOLUUTRU_BA` → `BA_NGOAITRUCHUNG`/`BA_NGOAITRU_RHM`/`BA_NGOAITRU_YHCT`); thống nhất `MaPhieu` (`TRANG_BIA`, `VAO_VIEN`, `PHAN_1/2/3`, `TOM_TAT`, `maba ?? makb`, `TD32_{maba ?? makb}`, `CKPT_{id}`) và `FrmPhauThuat.LayNgayDangKyThucTe()` (`COALESCE(xoa, 0) = 0 ORDER BY ngayvv ASC`) (`PR #840`).
+- 🐛: Vá lỗi cộng dồn `pKhac` (`khacSum`) trong `FrmTKBANTChung` & `FrmTKBANTRHM`, khóa read-only thay vì đóng form nhúng khi `thanhtoan == "1"` (`FrmTKBANTChung`), chặn `inTongKetBANT` gọi kép `inGiayRaVienXtra`, bỏ popup `xFormKySo`/`MsgBoxAdv` và ghi sớm `UpdateDaInGiayBANT` khi `IsPreviewTabSwitch`, bổ sung 4 guard null/length/`IsNullDate` trong `FrmTKBANTYHCT`, sửa thiếu `Controls.Add`/`Show`/`BringToFront` trong `GanSignFormVaoTab`, chặn double-load tab (`BoQuaAutoNapTrangInKhiChuyenTab`), xử lý callback `TUCHOI`/`SOHOA`, bật `hostNhap.AutoScroll = true` và `SplitterPosition` responsive `320px`/`406px` (`PR #840`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/277
+- 📗: Zero-DDL · `pknp_26122026_full` · `PR #839` (`4029c55ea6`) + `PR #840` (`30d09313bd`) · Review R2: `0 P0 / 0 P1` · Release DAG Build: `0` lỗi.
+- 📕: Cả 3 cửa vào in/ký số chạy đồng nhất 1 nguồn dữ liệu gốc, không lộ chữ thô `<<SIGN>>`, khóa đúng `Ký BADT`, `Trang bìa` có nút `Số hóa EMR`, và tự rollback sạch `khambenh_option` khi kiểm thử.
+![Item #299 PR-B YHCT 26 layout va So hoa EMR](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-277/202612270805-900_item299_prb_board_yhct_layout_and_sohoa.png)
+![Item #299 PR-B Chung 20 fallback va regression flag off](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-277/202612270805-901_item299_prb_board_chung_fallback_and_regression.png)
+
 ## [v.3.26.1227.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612275-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612275-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612275-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
