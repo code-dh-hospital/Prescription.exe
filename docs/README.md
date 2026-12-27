@@ -6,6 +6,73 @@
 
 #
 
+## [v.3.26.1227.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612275-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612275-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612275-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Vị trí trên phần mềm (UI HIS):** `Prescription` → **Khám bệnh** → **BA ngoại trú** (`FrmBANTChung`, tùy chọn **Thanh toán theo đợt**) / **Bệnh án ngoại trú** (`FrmBenhAnNgoaiTru`).
+- **Mục đích:** Tự động khởi tạo an toàn (idempotent) 2 tham số hệ thống `bant.chuyenclsdathu_qr` và `bant.chuyenclsdathu_hddt` (mặc định `'0'`, `loai = 1`, `module = 4`) trong `current.system` khi mở `Prescription.exe`, đồng thời cập nhật diễn giải rõ ràng trên DB hiện hữu.
+- **Cách bật/tắt 2 công tắc (chỉ hiệu lực khi `bant.chuyenclsdathu = '1'`):**
+  - `bant.chuyenclsdathu_qr`: `'0'` (mặc định, chặn như cũ) / `'1'` (cho phép chuyển `QRCODE` và phiếu `thucthu_pay > 0` không gắn `pay_type`/`pay_payid`).
+  - `bant.chuyenclsdathu_hddt`: `'0'` (mặc định, chặn như cũ) / `'1'` (cho phép chuyển phiếu đã phát hành/đồng bộ HĐĐT).
+- **Chốt chặn cứng vẫn giữ nguyên:** Chặn **`POS`**, chặn **Thẻ KCB VietinBank** (`pay_type = '' AND pay_payid <> ''`), chặn **`hddt_thaythe <> 0`** ngay cả khi bật `_hddt = '1'`, và toàn bộ chốt kế toán/tài chính.
+- **CSDL:** `Zero-DDL` — chỉ khởi tạo/cập nhật mô tả `diengiai` 2 dòng cấu hình trong `current.system`, tương thích PostgreSQL `9.4+`.
+- **Phiên bản tương thích:** `OTH.Adapter v.1.26.1227.1`, `HosPre.DataAccess v.1.26.1227.1`, `Prescription v.3.26.1227.5` (mặc định tắt `bant.chuyenclsdathu_qr = '0'`, `bant.chuyenclsdathu_hddt = '0'`).
+- **Tài liệu:** Đồng bộ hướng dẫn tại [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki) khi phát hành chính thức.
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: Đăng ký idempotent 2 tham số hệ thống độc lập `bant.chuyenclsdathu_qr` và `bant.chuyenclsdathu_hddt` (mặc định `'0'`, `loai = 1`, `module = 4`) trong `Prescription/Forms/FrmMain.cs` (`updCauTrucInit()` và đồng bộ mô tả trong `update_db()`).
+- 🐛: Đảm bảo `diengiai` không chứa dấu nháy đơn gây lỗi SQL `42601` khi `HeThongAdapter.InsThamSo` hoặc `UPDATE current.system` chạy lúc mở `Prescription.exe`; mô tả rõ phạm vi vẫn chặn cứng `POS`, Thẻ KCB VietinBank và `hddt_thaythe <> 0`.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1153#issuecomment-70735
+- 📗: Zero-DDL — chỉ khởi tạo/cập nhật 2 dòng cấu hình idempotent trong `current.system` (mặc định `'0'`), tương thích PostgreSQL `9.4+`. Tài liệu đặc tả: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/EMR/Mo-ta-yeucau-1153-pa-v4a-chuyen-cls-thuoc-bant.md
+- 📕: Kiểm thử V1 + V2 (`dh-his-bridge v3.31.2 · Skill: Synced`, `eInvoiceMode=block`, `blockSigning=true`, `allowedExternalCount=0`, `0% PII`, review độc lập V2 **`PASS: 0 P0 / 0 P1 / 3 P2`**, xác minh `updCauTrucInit()` tự chèn 2 dòng `bant.chuyenclsdathu_qr='0'` & `bant.chuyenclsdathu_hddt='0'` không lỗi `42601`, `TC-06` PASS live WinForms, `TC-09` `FrmBKThuChi` PASS `177` dòng `63,390,308đ`/`27,860,075đ`, issue Bridge `code-dh-hospital/dh-his-bridge#325`, **11/11 ảnh S3 HTTP 200**):
+  1. ![V1 Ma trận 4 trạng thái QR/POS & HĐĐT (TC-01..TC-04)](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-292/202612270504-1152_item292_yc1153_70735_matrix_4states.png)
+  2. ![V1 TC-01 Default OFF chặn HĐĐT](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1146_tc01_default_off_block_hddt.png)
+  3. ![V1 TC-02 Bật riêng HĐĐT vẫn chặn QR/POS/Pay](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1147_tc02_hddt_on_qr_off_block_qr.png)
+  4. ![V1 TC-03 Bật riêng QR vẫn chặn HĐĐT](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1148_tc03_qr_on_hddt_off_block_hddt.png)
+  5. ![V1 TC-04 Bật cả 2 chuyển BANT thành công](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1149_tc04_both_on_transfer_success.png)
+  6. ![V1 TC-04b Danh sách BANT theo đợt chứa N2026149713](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1150_tc04b_bant_theodot_list_n2026149713.png)
+  7. ![V1 TC-05 Xóa BANT hoàn trả nguyên tử M1->M2](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-292/202612270504-1151_tc05_after_delete_bant_restored_m2.png)
+  8. ![V2 TC-06a Mặc định _qr=0 chặn phiếu thucthu_pay>0 không pay_type/pay_payid](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612270541-1153_capture_qa-yc1153-v2-tc06_1798350013708.png)
+  9. ![V2 TC-06b Bật _qr=1 chuyển thành công phiếu thucthu_pay>0 sang N2026150182](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612270541-1154_capture_qa-yc1153-v2-tc06_1798350036737.png)
+  10. ![V2 TC-06c Xóa N2026150182 hoàn trả nguyên tử M1->M2](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612270541-1155_capture_qa-yc1153-v2-tc06_1798350093000.png)
+  11. ![V2 TC-09 Đối soát FrmBKThuChi 177 dòng khớp 63,390,308đ / 27,860,075đ](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612270544-1156_capture_qa-yc1153-v2-rep_1798350264743.png)
+
+## [v.3.26.1227.4]()
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Mục đích:** Nâng cấp **Rà soát mẫu EMR thiếu `<<SIGN>>`**, chuẩn hóa kiểm tra sign marker 3 tầng (tương thích PostgreSQL `9.4+`), vá lỗi rơi `pModule` khi lưu mẫu in, và bổ sung nút **`Giá trị tham số`** ngay trong **`Thiết kế trang in`** (`XRDesignForm`) — giúp Quản trị cấu hình nhanh, chính xác mà **không bao giờ lưu dính dữ liệu bệnh nhân vào XML**.
+- **Đường dẫn thao tác trên UI thực tế (HIS → nghiệp vụ):**
+  1. **Popup `Rà soát mẫu EMR thiếu <<SIGN>> (Quản trị)` (gọn `5` cột):** Mở **`Prescription.exe`** → **`Khám bệnh`** (`FrmKhamBenh`) → tab **`Bệnh án ngày (Hồ sơ EMR)`** → bấm **`Rà soát <<SIGN>>`** (chỉ **System Admin** thấy; bác sĩ thường ẩn hoàn toàn). Bảng đã **bỏ cột `Module`**, chỉ còn `Phân hệ | Tên mẫu (reports) | Diễn giải | Trạng thái | Thao tác [Thiết kế]`, khớp thuần theo tên `reports` và phân biệt rõ **`[Vào viện] Bệnh án ngoại trú chung`** (`Prescription_BANTChung`) với **`[Tờ bệnh án] Bệnh án ngoại trú chung`** (`Prescription_BANgoaiTruChung`).
+  2. **Màu trạng thái sign marker 3 tầng:**
+     - **Xanh:** `Đã có <<SIGN>>` (`<<SIGN>>`, `<<SIGN2..9>>`, `<<SIGN:x>>`, `<<SIGN_x>>`).
+     - **Cam (cảnh báo cú pháp):** `Lỗi bẫy <<SIGN:QR>>` (kể cả khi mẫu có kèm `<<SIGN>>`), `Sai cú pháp (nghi gõ nhầm <<sing>>)` (vd `<<sing para>>`), `Sai cú pháp (thừa khoảng trắng)` (vd `<<SIGN : x>>`, `## {S1} ##`), `Sai cú pháp (<<SIGN>> rỗng)` (vd `<<SIGN:>>`, `<<SIGN:{{}}>>`).
+     - **Xanh dương (Info):** `Chỉ có DHS (##{S..}##)` hoặc `Chỉ có BN/Scan (thiếu CKS)`.
+     - **Đỏ:** `Thiếu <<SIGN>>` / `Chưa lưu mẫu DB (Thiếu <<SIGN>>)`.
+  3. **Nút `Giá trị tham số` trong `Thiết kế trang in` (`XRDesignForm`):** Khi mở từ tab đang chọn bệnh nhân hoặc từ popup Rà soát, bấm nút **`Giá trị tham số`** cạnh **`Field List Categories`** để mở cửa sổ modeless `700 × 460` (**4 cột**: `Tên tham số | Kiểu | Giá trị hiện tại | Trạng thái trong mẫu`). Luôn hiển thị **nguyên giá trị thật 100%** (không có checkbox che PII), có ô tìm kiếm, checkbox `Chỉ hiện tham số có giá trị`, nút `Copy [Parameters.xxx]` và `Chèn nhãn [Parameters.xxx]` (Undo/Redo). Dữ liệu chỉ giữ tạm trong RAM — bấm **`Lưu`** đảm bảo **`0/7`** rò rỉ dữ liệu BN vào XML mẫu in.
+- **Yêu cầu CSDL:** **`Zero-DDL`** (tương thích PostgreSQL `9.4+`; không chạy script SQL).
+- **Phiên bản tương thích đợt phát hành B4:** `OTH v.1.26.1227.1`, `XtraRPT v.3.26.1227.1`, `Prescription v.3.26.1227.4`, giữ nguyên `HospitalAdmin v.3.26.1227.1` và các DLL `26.1227.0` khác.
+- **Tài liệu hướng dẫn:** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Kham-benh-Ho-so-EMR-BANT-ngay-PR-814) | [HTML offline](https://i.dh-his.com/dh-assets/dh-huong-dan/raw/branch/main/guides/kham-benh/ho-so-emr-bant-ngay-pr-814.html)
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Prescription | `PR #834` (`e5742dd809`)] Cập nhật `Controls/UcEmrBantWorkspace.SignAudit.cs`: bỏ hoàn toàn ưu tiên `module = 'PRESCRIPTION'` trong cả 4 câu SQL (chỉ khớp `UPPER(reports)` + `COALESCE(loai, '1') = '1'` với tie-breaker tất định); gọn popup `FrmEmrSignAuditDialog` từ `6 → 5` cột (bỏ `Module`); làm rõ `[Vào viện]` vs `[Tờ bệnh án]`; giữ nguyên `module` cũ khi mở Designer; truyền snapshot `Dictionary<string, object>` tạm từ `rpt.Parameters` (tự `Dispose()` và khôi phục `Xtra.HtPara` + `Xtra.Ds` trong `finally`, `0/7` rò rỉ dữ liệu BN vào XML khi Save).
+- 🐛: [Prescription | `TOLAPTRINH#277` · `Item #296`] Nâng cấp kiểm tra marker sang SQL regex zero-backslash PG `9.4+` (`has_sign_cks`, `has_sign_qr_trap`, `has_sign_typo_sing`, `has_sign_typo_space`, `has_sign_empty`, `has_dhs_sign`, `has_bn_or_scan_sign` — `24/24` đạt trên PostgreSQL `9.4.26` thật `dh_hotfix_lab_bv94`), không báo xanh giả cho `<<sing para>>` hoặc `<<SIGN:QR>>`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/277
+- 📗: Zero-DDL 100% (tương thích PostgreSQL `9.4+`, không sửa bảng, không thêm cột, không chạy script SQL).
+- 📕: Build Release DAG `OTH → XtraRPT → Prescription` sạch (`0` lỗi), review độc lập `0 P0 / 0 P1`, kiểm chứng PG `9.4.26` (`24/24`) + Reflection C# (`25/25`, `MISMATCH_COUNT=0`), kiểm chứng Save thật `xmlreport` (`0/7` rò rỉ dữ liệu BN), rollback sạch `coderun:khambenh_option`, **`5/5` ảnh E2E S3 (`HTTP 200`, `0% PII`)**:
+  - **[Hình 1] Popup Rà soát `<<SIGN>>` gọn 5 cột (bỏ `Module`), nhãn `[Vào viện]` vs `[Tờ bệnh án]`:** ![capture_emr_signaudit_e2e_1798348745719.png](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612270519-capture_emr_signaudit_e2e_1798348745719.png)
+  - **[Hình 2] Banner Admin tab `Bệnh án ngày (Hồ sơ EMR)` → `Trang in / Ký số`:** ![capture_emr_signaudit_e2e_1798348886108.png](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612270521-capture_emr_signaudit_e2e_1798348886108.png)
+  - **[Hình 3] Hồi quy bác sĩ thường (`btyminh`, ẩn & khóa cả 2 nút):** ![capture_emr_signaudit_e2e_1798349005895.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612270523-capture_emr_signaudit_e2e_1798349005895.png)
+  - **[Hình 4] `XRDesignForm` nút `Giá trị tham số` (empty-state `47/47` tham số):** ![capture_emr_signaudit_e2e_1798348795201.png](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/bridge-debug/202612270520-capture_emr_signaudit_e2e_1798348795201.png)
+  - **[Hình 5] `FrmReportParameterValues` BN test QA (`51/51` thật, lọc `28/51`, `0/7` rò rỉ XML):** ![capture_emr_signaudit_e2e_1798348937860.png](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/bridge-debug/202612270522-capture_emr_signaudit_e2e_1798348937860.png)
+
 ## [v.3.26.1227.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612273-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612273-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612273-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
