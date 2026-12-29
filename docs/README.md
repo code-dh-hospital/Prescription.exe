@@ -6,6 +6,61 @@
 
 #
 
+## [v.3.26.1229.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612294-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612294-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612294-NasDHSolutions.json)</sup></sup></sub>
+### [TOLAPTRINH#272](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/272) · [TOLAPTRINH#254](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/254#issuecomment-70089 (hdhiswork/TOLAPTRINH#254)) · [Review #863](https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/863#issuecomment-72736 (code-dh-hospital/dh-hos-code-only#863)) — Lọc giường hoạt động (`fn_check_giuong_hieuluc`), `RESERVED` & ưu tiên giường trống tại FrmGiuongBenh (`E3.4` · `PR #864`)
+- 🐛: Sửa `FrmGiuongBenh.load_Giuong()` khi bật `CheDoVanHanh > 0`: kiểm tra giường hiệu lực qua `current.fn_check_giuong_hieuluc` (fallback `fn_check_sudung`), loại trừ/đánh dấu giường đang giữ chỗ `RESERVED` từ `current.noitru_giuong_lichsu` và ưu tiên hiển thị giường trống lên đầu khi `UuTienChonGiuongTrong = true` (`E3.4`).
+- ☑: Kiểm chứng E2E MCP trên `Prescription.exe` (DB có Epic 2): `mcboGiuong` lọc bỏ giường ngưng dùng (`H555`, `sudung = 0`), loại trừ giường `RESERVED` và đưa các giường trống (`H003`, `H013`, ...) lên đầu danh sách.
+- 📗: [FrmGiuongBenh.cs](../Forms/FrmGiuongBenh.cs).
+- 📕: ![Prescription FrmGiuongBenh E3.4 Epic 2](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/bridge-debug/202612290236-797_capture_agent-frmmain-fsuq_1798511783312.png)
+---
+### YEUCAU#1146 — Chức năng chọn lại Kế toán viện phí ký số trên bảng kê chi phí 01/KBCB (Hướng D · Zero-DDL)
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Vị trí trên phần mềm (UI HIS):**
+  - `HospitalPrinter` → **In phiếu KCB** (`FrmInPhieuKCB`): thanh đáy **Kế toán VP ký số** + nút **Đổi kế toán VP** 1-click (loại trừ lẫn nhau với Ê kíp ký số theo máy).
+  - `Prescription` → **Khám bệnh** (`FrmKhamBenh`), **Bệnh án Ngoại trú** (`FrmBenhAnNgoaiTru`) và **Thống kê chi phí** (`FrmTKChiPhi`): thanh đáy **Kế toán VP ký số** + mục menu dự phòng *Đổi kế toán viện phí ký số* trên nút In (đồng bộ nóng đồng thời cả 3 màn hình).
+  - `Treatment` → **Tổng kết chi phí / Tổng kết chi phí QĐ 697** (`xfrmTongKetCP`, `xfrmTongKetCP_697`): thanh đáy ngoài `layoutControl1` + mục *Đổi kế toán viện phí ký số* trên `btnPrint697 ▼`.
+  - **Cấu hình phiếu 01 theo QĐ6556** (`XFrmBK6556Option`): gắn hyperlink mở Wiki hướng dẫn ngay dưới tùy chọn Kế toán VP (bấm được cả chế độ Xem) và áp dụng nóng ngay khi bấm Lưu.
+- **Mặc định an toàn:** Tự động ẩn hoàn toàn (`0px`, `0` query DB) khi `V_SudungKeToanVienPhi != 1` (Mode `0` / Mode `2`) hoặc khi `Printer` bật `SuDungEKipKySoTheoMay = true`. Giữ nguyên khóa snapshot chứng từ đã ký số `PR #854` (`current.uuid_state.state = 1`).
+- **Yêu cầu CSDL & hiệu năng:** **`Zero-DDL 100%`** (tương thích PostgreSQL `9.4+`). `EXPLAIN ANALYZE` truy vấn chọn nhân viên đạt `0.414 ms` và chỉ chạy khi mở popup chọn/đổi; `0` query DB khi mở form, focus form hay in bảng kê đã có cache.
+- **Hướng dẫn sử dụng (Wiki `dh-assets/dh-huong-dan`):** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Printer-Chon-lai-ke-toan-vien-phi-ky-so-YEUCAU-1146) | [HTML offline](https://i.dh-his.com/dh-assets/dh-huong-dan/raw/branch/main/guides/printer/chon-lai-ke-toan-vien-phi-ky-so-yeucau-1146.html)
+- **Mô tả thay đổi hệ thống:** [Chọn lại Kế toán viện phí ký số trên bảng kê chi phí (YEUCAU#1146)](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Printer/Mo-ta-yeucau-1146-chon-lai-ke-toan-vien-phi-ky-so.md)
+- **Bảng phiên bản tương thích (DAG B4 — `YEUCAU#1146`):**
+  | Thứ tự DAG | Module | Vai trò |
+  | :---: | :--- | :--- |
+  | 1 | `OTH.Adapter.dll` | Tầng lõi atomic cache `KeToanVienPhi.json`, `KeToanChanged`, `OptionBK6556Changed` |
+  | 2 | `OTH.XForms.v.1.0.dll` | Hot-reload cấu hình & hyperlink Wiki trên `XFrmBK6556Option` |
+  | 3 | `OTH.XForms.dll` | Custom `XtraUserControl` `UcKeToanVienPhiBar` & vá `BKChiPhiKCB6556` |
+  | 4 | `HosPrinter.dll` / `DH.BaoCao.dll` | Tích hợp UI & vá lệch ngày / Ê kíp trên `Printer` và `Treatment` |
+  | 5 | `HospitalPrinter.exe`, `Prescription.exe`, `Treatment.exe` | Bộ cài phân hệ phát hành tương ứng |
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Prescription | `YEUCAU#1146`] Đăng ký `KeToanVienPhi.DefaultWorkingDateProvider = () => FrmMain.dNgayLV` tại `FrmMain.cs`; gắn `UcKeToanVienPhiBar` + mục menu dự phòng *Đổi kế toán viện phí ký số* đồng bộ nóng trên `FrmKhamBenh` (`btnIn38BV ▼`), `FrmTKChiPhi` (`btnInTongKet ▼`, tự bật/tắt `DropDownButton`) và `FrmBenhAnNgoaiTru` (`btnIn38BV ▼`).
+- 🐛: Vá Bẫy #2 ở cả 3 chỗ trên `FrmKhamBenh.cs` (`L11791`, `L11857`, `L12783`) đổi `ccboNgayKCB.Value` → `FrmMain.dNgayLV`; gán tường minh `eKeToanVienPhi` đúng ngày làm việc tại `FrmBenhAnNgoaiTru` (`L878`, `L5340`) và các nút ký số BAĐT 01/KBCB trên cả 3 form.
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/1146
+- 📗: Zero-DDL 100%, tương thích PostgreSQL `9.4+`. `EXPLAIN ANALYZE` trên `tra_yhct_kyso_hsba_092026` đạt `0.414 ms` (chỉ chạy khi mở popup chọn/đổi); `0` query DB khi mở form, kích hoạt form (`Activated`) hay in bảng kê có cache.
+- 📕: Build 6/6 dự án DAG `0` lỗi, review độc lập chỉ-đọc `PASS (0 P0, đã vá sạch 3/3 P1 + 3 P2)`, E2E MCP LIVE trên `tra_yhct_kyso_hsba_092026:5433` (`dh-his-bridge v3.31.4`, `eInvoiceMode=block`, `blockSigning=true`, `0% PII`, 2 ảnh ghép S3 `HTTP 200`). Thực hiện theo mô tả [Chọn lại Kế toán viện phí ký số trên bảng kê chi phí (YEUCAU#1146)](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Printer/Mo-ta-yeucau-1146-chon-lai-ke-toan-vien-phi-ky-so.md):
+  - **Printer — Đối chiếu Trước/Sau & Hot-Reload Mode 0:** ![Printer Compare](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1146/202612290242-340_debug-image-printer-frminphieukcb-compare-yeucau1146.png)
+  - **Prescription (đồng bộ nóng 3 form), Treatment (QĐ 697) & XFrmBK6556Option Wiki Link:** ![Multi-module Sync & Wiki](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-1146/202612290242-341_debug-image-multimodule-sync-wiki-yeucau1146.png)
+---
+### [2026-12-29] YEUCAU#891 (Comment #69829 · PR #858) — Dồn nhật ký cập nhật Phiếu chăm sóc Cấp 1 & Cấp 2-3 TT32 trên BANT (`OTH.Entity`, `OTH`, `XtraRPT`, `DH.XML4750`)
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Vị trí trên phần mềm (UI HIS):** `Prescription` → **Khám bệnh / Bệnh án ngoại trú (BANT)** → **Phiếu chăm sóc TT32** (`FrmPhieuChamSocTT32`).
+- **Mục đích:** Đóng gói phát hành `Prescription.exe` tích hợp đồng bộ 4 thư viện DAG (`OTH.Entity` → `OTH` → `XtraRPT` → `DH.XML4750`) để luồng mở `FrmPhieuChamSocTT32` từ Bệnh án ngoại trú nhận đầy đủ bản vá 7 nhóm lỗi P1/P2 (đặc biệt sửa sai BMI gấp `10.000×` trên BANT `187304.9 → 18.7`, hiển thị sắc nét `☑`/`☐` trên PDF ký số, chống lỗi SQL dấu `'`, giữ trạng thái tick `Chọn`, và mẫu A4 1 trang). Không sửa mã nguồn C# trực tiếp trong `Prescription`.
+- **Phạm vi phát hành (6 repo code/EXE + `Mo-ta-he-thong` theo DAG B4):** `OTH.Entity` → `OTH` → `XtraRPT` → `DH.XML4750` → `Treatment.exe` & `Prescription.exe` → `Mo-ta-he-thong`.
+- **Yêu cầu CSDL:** Chạy kèm gói `UpdateStruc` PG `9.4+` idempotent (`yeucau-891-phieuchamsoc-tt32-bmi-index`, `16/16` DB ma trận PASS): sửa công thức BMI `current.load_cs_phieuchamsoc`, thêm nhóm `HOHAP_MAY` và tạo 2 index chống Seq Scan trên `cs_phieuchamsoc` (`0.040 ms`) & `cs_phieuchamsoc_ct` (`0.046 ms`).
+- **Tài liệu đặc tả DH-02:** [PHIEU_CHAM_SOC_CAP_1_23_TT32.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/THONGTU32/PHIEU_CHAM_SOC_CAP_1_23_TT32.md).
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Prescription | `YEUCAU#891` · `PR #858`] Đóng gói phát hành `Prescription.exe` tích hợp đồng bộ 4 thư viện DAG (`OTH.Entity` → `OTH` → `XtraRPT` → `DH.XML4750`) cho chức năng `FrmPhieuChamSocTT32` trong Bệnh án ngoại trú (BANT).
+- 🐛: Khắc phục hồi quy sai BMI gấp `10.000×` trên `Prescription` BANT (`187304.9 → 18.7`) cùng toàn bộ 7 nhóm lỗi P1/P2 Phiếu chăm sóc Cấp 1 & Cấp 2-3 TT32 (`☑`/`☐` trên PDF ký số qua `FreeSerifCheckbox.ttf`, tham số hóa SQL chống lỗi dấu `'`, bảo toàn tick `Chọn`, cắt `.0000`, mẫu A4 1 trang & biểu đồ Cấp 1 chuẩn 9 mốc TT32).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/891#issuecomment-69829 (hdhiswork/YEUCAU#891) | [Đặc tả DH-02](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/THONGTU32/PHIEU_CHAM_SOC_CAP_1_23_TT32.md)
+- 📗: Chạy gói SQL `UpdateStruc` PG `9.4+` (`yeucau-891-phieuchamsoc-tt32-bmi-index`, `16/16` DB ma trận PASS) để sửa công thức BMI `current.load_cs_phieuchamsoc`, thêm nhóm `HOHAP_MAY` và tạo 2 index chống Seq Scan trên `cs_phieuchamsoc` (`0.040 ms`) & `cs_phieuchamsoc_ct` (`0.046 ms`).
+- 📕: Đã kiểm chứng E2E trên `Prescription.exe` (BANT `tra_omon_qd1977_092026:5433`, `BMI: 18.7`, 0% PII) và đối chiếu đồng bộ với `Treatment.exe`:
+  - **Case #3 — `Prescription` BANT C23 sau vá (`BMI: 18.7` thay vì `187304.9`):** ![Prescription BANT](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612280809-capture_pre-891-v2_1798445371291.png)
+  - **Đối chiếu Trước/Sau PDF Ký số C23:** ![Trước Sau C23](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612280912-319_composed_horizontal_1798449150770.png)
+  - **Case #9 — Sinh hiệu nằm NGOÀI đoạn chuẩn trên Biểu đồ C1 TT32:** ![Case 9 Out of Range TT32](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-891/202612290131-debug-image-treatment-cap1-out-of-range-vitals-tt32-v2.png)
+  - **Case #10 — Đổi font trong Design (`Bold`/`Italic`/`Bold+Italic`) & `0%` nhầm lẫn `XRCheckBox`:** ![Case 10 Bold Italic XRCheckBox](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-891/202612290117-debug-image-xtrarpt-bold-italic-xrcheckbox-after.png)
+
 ## [v.3.26.1229.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612293-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612293-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612293-NasDHSolutions.json)</sup></sup></sub>
 ### YEUCAU#1146 — Chức năng chọn lại Kế toán viện phí ký số trên bảng kê chi phí 01/KBCB (Hướng D · Zero-DDL)
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
