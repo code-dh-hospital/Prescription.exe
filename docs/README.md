@@ -6,6 +6,26 @@
 
 #
 
+## [v.3.26.1229.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612291-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612291-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612291-NasDHSolutions.json)</sup></sup></sub>
+### [2026-12-29] YEUCAU#891 (Comment #69829 · PR #858) — Dồn nhật ký cập nhật Phiếu chăm sóc Cấp 1 & Cấp 2-3 TT32 trên BANT (`OTH.Entity`, `OTH`, `XtraRPT`, `DH.XML4750`)
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Vị trí trên phần mềm (UI HIS):** `Prescription` → **Khám bệnh / Bệnh án ngoại trú (BANT)** → **Phiếu chăm sóc TT32** (`FrmPhieuChamSocTT32`).
+- **Mục đích:** Đóng gói phát hành `Prescription.exe` tích hợp đồng bộ 4 thư viện DAG (`OTH.Entity` → `OTH` → `XtraRPT` → `DH.XML4750`) để luồng mở `FrmPhieuChamSocTT32` từ Bệnh án ngoại trú nhận đầy đủ bản vá 7 nhóm lỗi P1/P2 (đặc biệt sửa sai BMI gấp `10.000×` trên BANT `187304.9 → 18.7`, hiển thị sắc nét `☑`/`☐` trên PDF ký số, chống lỗi SQL dấu `'`, giữ trạng thái tick `Chọn`, và mẫu A4 1 trang). Không sửa mã nguồn C# trực tiếp trong `Prescription`.
+- **Phạm vi phát hành (6 repo code/EXE + `Mo-ta-he-thong` theo DAG B4):** `OTH.Entity` → `OTH` → `XtraRPT` → `DH.XML4750` → `Treatment.exe` & `Prescription.exe` → `Mo-ta-he-thong`.
+- **Yêu cầu CSDL:** Chạy kèm gói `UpdateStruc` PG `9.4+` idempotent (`yeucau-891-phieuchamsoc-tt32-bmi-index`, `16/16` DB ma trận PASS): sửa công thức BMI `current.load_cs_phieuchamsoc`, thêm nhóm `HOHAP_MAY` và tạo 2 index chống Seq Scan trên `cs_phieuchamsoc` (`0.040 ms`) & `cs_phieuchamsoc_ct` (`0.046 ms`).
+- **Tài liệu đặc tả DH-02:** [PHIEU_CHAM_SOC_CAP_1_23_TT32.md](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/THONGTU32/PHIEU_CHAM_SOC_CAP_1_23_TT32.md).
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Prescription | `YEUCAU#891` · `PR #858`] Đóng gói phát hành `Prescription.exe` tích hợp đồng bộ 4 thư viện DAG (`OTH.Entity` → `OTH` → `XtraRPT` → `DH.XML4750`) cho chức năng `FrmPhieuChamSocTT32` trong Bệnh án ngoại trú (BANT).
+- 🐛: Khắc phục hồi quy sai BMI gấp `10.000×` trên `Prescription` BANT (`187304.9 → 18.7`) cùng toàn bộ 7 nhóm lỗi P1/P2 Phiếu chăm sóc Cấp 1 & Cấp 2-3 TT32 (`☑`/`☐` trên PDF ký số qua `FreeSerifCheckbox.ttf`, tham số hóa SQL chống lỗi dấu `'`, bảo toàn tick `Chọn`, cắt `.0000`, mẫu A4 1 trang & biểu đồ Cấp 1 chuẩn 9 mốc TT32).
+- ☑: https://i.dh-his.com/hdhiswork/YEUCAU/issues/891#issuecomment-69829 (hdhiswork/YEUCAU#891) | [Đặc tả DH-02](https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/THONGTU32/PHIEU_CHAM_SOC_CAP_1_23_TT32.md)
+- 📗: Chạy gói SQL `UpdateStruc` PG `9.4+` (`yeucau-891-phieuchamsoc-tt32-bmi-index`, `16/16` DB ma trận PASS) để sửa công thức BMI `current.load_cs_phieuchamsoc`, thêm nhóm `HOHAP_MAY` và tạo 2 index chống Seq Scan trên `cs_phieuchamsoc` (`0.040 ms`) & `cs_phieuchamsoc_ct` (`0.046 ms`).
+- 📕: Đã kiểm chứng E2E trên `Prescription.exe` (BANT `tra_omon_qd1977_092026:5433`, `BMI: 18.7`, 0% PII) và đối chiếu đồng bộ với `Treatment.exe`:
+  - **Case #3 — `Prescription` BANT C23 sau vá (`BMI: 18.7` thay vì `187304.9`):** ![Prescription BANT](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612280809-capture_pre-891-v2_1798445371291.png)
+  - **Đối chiếu Trước/Sau PDF Ký số C23:** ![Trước Sau C23](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612280912-319_composed_horizontal_1798449150770.png)
+  - **Case #9 — Sinh hiệu nằm NGOÀI đoạn chuẩn trên Biểu đồ C1 TT32:** ![Case 9 Out of Range TT32](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-891/202612290131-debug-image-treatment-cap1-out-of-range-vitals-tt32-v2.png)
+  - **Case #10 — Đổi font trong Design (`Bold`/`Italic`/`Bold+Italic`) & `0%` nhầm lẫn `XRCheckBox`:** ![Case 10 Bold Italic XRCheckBox](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/issues/issue-891/202612290117-debug-image-xtrarpt-bold-italic-xrcheckbox-after.png)
+
 ## [v.3.26.1228.3]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612283-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612283-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612283-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
