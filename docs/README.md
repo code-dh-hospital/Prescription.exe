@@ -6,6 +6,39 @@
 
 #
 
+## [v.3.26.1229.6]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612296-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612296-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612296-NasDHSolutions.json)</sup></sup></sub>
+### [TOLAPTRINH#244] Phát hành `Prescription.exe` tích hợp bản vá ký số Giấy chuyển tuyến TT01 & `XemTaiLieu` (Item #361 · PR #887)
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Vị trí trên phần mềm (UI thực tế HIS):** `Prescription` → **Khám bệnh** (`FrmKhamBenh`) → **Chuyển viện** (`FrmChuyenVien`) → **`In && ký số DH EMR`** (`btnInan`) / **`Xem`** (`btnXem`).
+- **Mục đích:** Đóng gói phát hành **`Prescription.exe v.3.26.1229.6`** tích hợp trọn bộ 2 bản vá DLL trên luồng **Giấy chuyển tuyến ngoại trú mẫu TT01**:
+  1. Chọn đúng bác sĩ ký số từ **`XFrmSelectSigner`** và truyền đủ `pManvDaiDien` + `pSignExecutionMode` (`HosPre.Reports v.1.26.1229.0`).
+  2. Tự mở cửa sổ xem/xác nhận ký số **`XFrmPdfSignVerification`** ngay lần ký đầu (`pInTrucTiepTt01 = KySoSoftDream ? false : pXem`).
+  3. Loại bỏ hoàn toàn lỗi `Cannot access child value on Newtonsoft.Json.Linq.JValue` khi gọi API QT7 `XemTaiLieu` (`DH.ChuKySo v.24.26.1229.1`).
+- **Bảng phiên bản tương thích (DAG B3/B4 — phát hành đồng bộ đủ 3 repo):**
+
+| Thứ tự DAG | Module | Phiên bản phát hành |
+| :---: | :--- | :--- |
+| 1 | `DH.ChuKySo.dll` | **`v.24.26.1229.1`** *(đã phát hành trước trong DAG)* |
+| 2 | `HosPre.Reports.dll` | **`v.1.26.1229.0`** *(đã phát hành trước trong DAG)* |
+| 3 | `Prescription.exe` | **`v.3.26.1229.6`** *(bản phát hành này)* |
+
+- **Yêu cầu CSDL:** **`Zero-DDL 100%`** — tương thích PostgreSQL `9.4+`. Riêng script cấu hình `SignerScopes` (`178`, `574`) & neo `<<SIGN>>` mẫu `Prescription_giaycv_tt01` cho PKĐK Phương Nam (`96148`) đang giữ ở trạng thái **`ready` (chưa publish)** tại `draft-issue-244-my8rmxp0-0499`.
+- **Tuân thủ ký số 3 tầng DH-EMR:** Giữ nguyên `XtraRPT` (`f41d1924f`) và `dh-chukyso-go 1.26.1229.3` (`fcdaf62`); 0 khóa client-side, 0 mượn CTS, dual-audit `manv_trinhky` = người thao tác thật.
+- **Lưu ý P2 nhẹ (ngoài phạm vi PR):** Overload 7 tham số `HOSOPL.InGiayCV_TT01` chưa nhận tường minh `pManvThaoTac` (hiện giải đúng qua `GetManvByTaikhoanlv(cv.username)`) — giữ nguyên ABI tương thích `Treatment.exe`.
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: [Prescription v.3.26.1229.6 | PR #887 (`1f9203f5f`)] Build lại `Prescription.exe` tích hợp **`DH.ChuKySo v.24.26.1229.1`** và **`HosPre.Reports v.1.26.1229.0`** (không sửa mã nguồn C# của `Prescription`).
+- 🐛: Khắc phục trọn bộ lỗi ký số Giấy chuyển tuyến TT01: gọi sai bác sĩ `701` khi chọn BS trong `XFrmSelectSigner`, không tự mở `XFrmPdfSignVerification` ngay lần đầu, và lỗi `JValue` tại `XemTaiLieu`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/244
+- 📗: Zero-DDL 100% (tương thích PG `9.4+`).
+- 📕: E2E WinForms trên `96148` (`NV 178 & 574`, EasyCA sandbox, `dh-his-bridge v3.31.5`, **4/4 Case PASS**, `0` lỗi `JValue`, `0% PII`, `2/2` ảnh S3 `HTTP 200`):
+  - **Case 1** (`EMR_KY_THEO_QUY_TRINH=false`, `admin 00 → 574`): `XFrmSelectSigner` hiện `[178, 574]`; `manv_daidien_giaycv='574'`; `demo_easysign 200 OK`; `XFrmPdfSignVerification` tự mở lần 1; PDF `/Type /Sig=True`, `/ByteRange=True`, `ETSI.CAdES.detached=True`, không `"Cấp 1/2"`; `emr_trinhky` (`manv_trinhky="00"`, `manv_kyso="574"`, `trang_thai=2`).
+  - **Case 2** (`EMR_KY_THEO_QUY_TRINH=true`, `admin 00 → 178`): Modal `"Đã trình ký - NV 00 chưa tới lượt ký. Đang chờ: cấp 1 - NV 178"`, `0` call CA mới, `emr_trinhky` (`manv_trinhky="00"`, `manv_kyso="178"`, `trang_thai=1`).
+  - **Case 3** (`EMR_KY_THEO_QUY_TRINH=false`, đổi sang `178`): `manv_daidien_giaycv='178'`, `XML13.MA_TTDV='002274/CM-CCHN'`, `demo_easysign 200 OK`, PDF `/Type /Sig=True`, `/ByteRange=True`.
+  - **Case 4** (Preview không ký `Prescription_giaycv_tt01`): `btnXem` mở `FrmPrintPreviewWithDefault`, cuối phiếu sạch, 0 chữ `<<SIGN>>`.
+  - ![Case 4 (Preview không lộ <<SIGN>>) vs Case 1 (EasyCA sandbox NV 574)](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-361/202612291351-702_item361_pa1_case4_vs_case1.png)
+  - ![Case 2 (DA_TRINH_KY chờ NV 178) & Tổng hợp E2E PA 1](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-361/202612291351-703_item361_pa1_case2_datrinhky_summary.png)
+
 ## [v.3.26.1229.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612295-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612295-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612295-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
