@@ -6,6 +6,45 @@
 
 #
 
+## [v.3.26.1229.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612295-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612295-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612295-NasDHSolutions.json)</sup></sup></sub>
+
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+
+- **Vị trí trên phần mềm (UI thực tế HIS):** `Prescription` → **Khám bệnh** (`FrmKhamBenh`) → tab **Đã khám** (`optDaKham`) hoặc ô **Tìm kiếm** (`txtTimBN_DK`) → mở **Cấp toa** (`FrmRaToa`) ở **Chế độ chỉ Chỉnh/Xóa toa ngoại trú gốc**.
+- **Mục đích:** Khắc phục lỗi khi bệnh nhân khám ngoại trú tại phòng đầu tiên (**P1**) đã kê toa thuốc gốc (`chungtu.maba = ''`), sau đó chuyển sang phòng thứ hai (**P2**) lập **Bệnh án ngoại trú (BANT) theo ngày** (`bant = 1`, `psdangky.luubenh = 3`), bác sĩ tại **P1** quay lại không thấy bệnh nhân trên `FrmKhamBenh` ở bất kỳ nút radio nào nên không thể chỉnh/xóa toa ngoại trú gốc (kể cả khi BANT đã kết thúc điều trị `ravien = 1` hoặc thiếu dòng `chuyenphong`).
+- **Phạm vi ảnh hưởng (3 nhóm khách hàng):**
+  1. Đơn vị có luồng khám ngoại trú P1 → chuyển phòng P2 lập BANT theo ngày (`bant = 1`): phòng P1 thấy lại đúng 1 dòng tại **Đã khám** (`optDaKham`), tìm được qua `txtTimBN_DK`, mở `FrmRaToa` ở chế độ Chỉ Chỉnh/Xóa (`btnThem` bị khóa, không kê toa mới, bảo toàn 100% dữ liệu BANT tại P2).
+  2. Đơn vị dùng BANT theo đợt (`bant = 0`, cả `ravien = 0` lẫn `ravien = 1`) hoặc phòng P1 chưa có toa gốc (`sohd IS NULL`): vẫn hiển thị để xem tại **Đã khám** nhưng **giữ nguyên chặn mở `FrmRaToa`** (bảo toàn cô lập `YEUCAU#1153` & `HosPrinter`).
+  3. Đơn vị khám ngoại trú thường / phòng cấp cứu (`strMay == "2"`): giữ nguyên hành vi hiện hữu, giữ `optChuaKham` lọc `luubenh = 0` (không hồi quy `LOI#70`), đồng bộ lọc `optBANT` khi tìm kiếm, không phát sinh trùng dòng trên phòng BANT (`P2`).
+- **Yêu cầu CSDL & tham số:** **`Zero-DDL 100%`** (không tạo/sửa bảng, cột hay index; tương thích PostgreSQL `9.4+`); không thêm tham số mới, mặc định an toàn.
+- **Bảng phiên bản tương thích (DAG B3+B4 — phát hành đồng bộ đủ 3 DLL/EXE):**
+
+| Thứ tự DAG | Module | Phiên bản phát hành |
+| :---: | :--- | :--- |
+| 1 | `HosPre.DataAccess.dll` | **`v.1.26.1229.0`** *(đã phát hành trước trong DAG)* |
+| 2 | `HosPre.BusinessLogic.dll` | **`v.1.26.1229.0`** *(đã phát hành trước trong DAG)* |
+| 3 | `Prescription.exe` | **`v.3.26.1229.5`** *(bản phát hành này)* |
+
+- **Lưu ý P2 nhẹ (không chặn phát hành):** nhánh kiểm tra biên `ravien = 1` tái sử dụng `GetBANTNgayInfoByMaBNMaKB` (`ORDER BY bant DESC`; thực tế dữ liệu sản xuất có `0` hồ sơ trộn đồng thời BANT đợt và BANT ngày trên cùng `(mabn, makb)`); nhánh `DmBenhNhanAdapter` đối chiếu `KB_BA.madv = KB.madv` an toàn với toàn bộ dữ liệu có `madv` hợp lệ.
+
+---
+
+### Phần 2 — Chi tiết thay đổi
+
+- ✨: [Prescription v.3.26.1229.5 | PR #879] Mở bộ lọc `FrmKhamBenh.hienThi()` (`optDaKham`, `strMay != "2"`) từ `luubenh = 0` sang `(luubenh = 0 or luubenh = 3)` khi `!chkChayThan.Checked` (giữ nguyên `optChuaKham` lọc `luubenh = 0`); đồng bộ bộ lọc `optBANT`, `optChuaKham`, `optDaKham` trong `txtTimBN_DK_TextChanged` và `maba = ''` cho `optDaKham` nhánh `strMay == "2"`; mở rộng `capToa()` xử lý đầy đủ biên `bnnoitru.ravien = 1` / `psdangky.maba LIKE 'N%'` trên dòng `KB.maba == ""`.
+- 🐛: [Prescription v.3.26.1229.5] Khi `bant == 1` và phòng hiện tại còn toa ngoại trú gốc (`HasToaNgoaiTruChuaGanBant`), bật chế độ Chỉ Chỉnh/Xóa (`bChiSuaXoaToaNgoaiTruCoBant = true`, `mabaTruyenToa = ""`, khóa `btnThem` ngay cả khi thiếu `chuyenphong`); giữ nguyên chặn mở `FrmRaToa` khi `bant == 0` (`ravien = 0/1`) hoặc `sohd IS NULL`; trong `FrmRaToa.cs` (`lockBenhNhan`, `ttKhamBenhHienTai`, `tenMayKhoaHienTai`, crash-recovery `dtTemp`) truyền lọc `maba = ""` (`COALESCE(maba, '') = ''`) để tuyệt đối không khóa nhầm dòng BANT (`dakham = 4`) kể cả ca vòng ngược `P24 → P15 → P24`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/299
+- 📗: `Zero-DDL 100%` — không tạo/sửa bảng, cột hay index, tương thích PostgreSQL `9.4+`. `EXPLAIN (ANALYZE, BUFFERS)` xác nhận **0 `Seq Scan` mới**: DB thực tế 39 GB (`PG 11.19`) đạt `33.353 ms` (`Index Scan khambenh_idx2`, khôi phục `57/57` P1 có toa gốc, loại sạch `1,734/1,734` dòng BANT cùng phòng/`bant=1`, `0` false-positive); DB thực tế 5.7 GB (`PG 11.5`) đạt `3.923 ms` (`Index Only Scan khambenh_idx5`, loại sạch `65/65`, `0` false-positive); `GetBANTNgayInfoByMaBNMaKB` đạt `0.621 ms` (`bnnoitru_idx_fees1`); `UpdateDaKham` đạt `0.050 ms` (`khambenh_idx2`).
+- 📕: Build Release 3/3 dự án `0` lỗi, review độc lập & review nghiệp vụ `0 P0 / 0 P1`, E2E WinForms MCP Trước/Sau (`Bridge v3.31.4 · Skill: Synced`, `eInvoiceMode=block`, `blockSigning=true`, `0% PII`, `0% QR`, kiểm chứng đủ `P63`, `P57`, `btnSua→btnBoqua`, `btnSua→btnLuu` bất biến MD5 `bnnoitru/qtdieutri/tongketba/P57`, `ravien=1` thiếu `chuyenphong`, `bant=0` chặn, `sohd IS NULL` chặn, vòng ngược `P24→P15→P24`, **8/8 ảnh S3 HTTP 200**):
+  1. ![Đối chiếu Trước vs Sau P63 optDaKham](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-351/202612290538-1353_item351_compare_before_after_p63.png)
+  2. ![Kiểm chứng biên ravien=1 thiếu chuyenphong và chặn bant=0](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-item-351/202612290538-1355_item351_compare_edge_cases_v2.png)
+  3. ![BEFORE P63 optDaKham 0 dòng](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-351/202612290537-1345_item351_01_before_p63_optDaKham.png)
+  4. ![AFTER P63 optDaKham đúng 1 dòng](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-351/202612290537-1347_item351_03_after_p63_optDaKham.png)
+  5. ![AFTER P63 FrmRaToa chế độ Chỉ Chỉnh/Xóa btnThem khóa](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-351/202612290537-1348_item351_04_after_p63_frmRaToa_view.png)
+  6. ![AFTER P63 FrmRaToa sửa và Lưu thành công](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-item-351/202612290537-1349_item351_05_after_p63_frmRaToa_saved.png)
+  7. ![AFTER P57 optBANT đúng 1 dòng 0 trùng](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-item-351/202612290537-1350_item351_06_after_p57_optBANT.png)
+  8. ![AFTER Biên ravien=1 thiếu chuyenphong sửa và Lưu OK](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-item-351/202612290537-1351_item351_07_after_edge_ravien1_no_chuyenphong.png)
+
 ## [v.3.26.1229.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612294-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612294-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612294-NasDHSolutions.json)</sup></sup></sub>
 ### [TOLAPTRINH#272](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/272) · [TOLAPTRINH#254](https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/254#issuecomment-70089 (hdhiswork/TOLAPTRINH#254)) · [Review #863](https://i.dh-his.com/code-dh-hospital/dh-hos-code-only/issues/863#issuecomment-72736 (code-dh-hospital/dh-hos-code-only#863)) — Lọc giường hoạt động (`fn_check_giuong_hieuluc`), `RESERVED` & ưu tiên giường trống tại FrmGiuongBenh (`E3.4` · `PR #864`)
 - 🐛: Sửa `FrmGiuongBenh.load_Giuong()` khi bật `CheDoVanHanh > 0`: kiểm tra giường hiệu lực qua `current.fn_check_giuong_hieuluc` (fallback `fn_check_sudung`), loại trừ/đánh dấu giường đang giữ chỗ `RESERVED` từ `current.noitru_giuong_lichsu` và ưu tiên hiển thị giường trống lên đầu khi `UuTienChonGiuongTrong = true` (`E3.4`).
