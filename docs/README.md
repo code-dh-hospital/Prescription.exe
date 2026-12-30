@@ -6,6 +6,14 @@
 
 #
 
+## [v.3.26.1230.5]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612305-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612305-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612305-NasDHSolutions.json)</sup></sup></sub>
+- ✨: [Prescription | `TOLAPTRINH#306` · `GIUONG-BENH-V2.7`] Phát hành `Prescription.exe` đồng bộ `OTH.Entity` `1.26.1230.2`, `OTH.Adapter` `1.26.1230.1`, `HosPre.DataAccess` `1.26.1230.0`, `OTH.XForms` `1.26.1230.3`.
+- 🐛: Vá `FrmNhapVien` (`P1-06`: chỉ ưu tiên chọn giường trống khi `CheDoVanHanh > 0`), `FrmGiuongBenh` (`P1-24`: không fallback về `GetDmGiuongBenh` cũ khi `dtV2` rỗng), và đóng `current.noitru_giuong_lichsu` khi chuyển khoa tại `HosPre.DataAccess` (`P0-05`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/306
+- 📗: Zero-DDL, tương thích ngược PostgreSQL `9.4+` -> `17+`.
+- 📕: Tài liệu hướng dẫn & nghiệm thu E2E: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/NOITRU/Mo-ta-nghiem-thu-E2E-va-huong-dan-rollout-giuong-benh-v27-tolaptrinh-275.md
+- ![FrmGiuongBenh After](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/bridge-debug/202612300826-929_e2e_306_frmgiuongbenh_after.png)
+
 ## [v.3.26.1230.4]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612304-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612304-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612304-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
