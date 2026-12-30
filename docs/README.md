@@ -6,6 +6,24 @@
 
 #
 
+## [v.3.26.1230.2]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612302-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612302-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612302-NasDHSolutions.json)</sup></sup></sub>
+### [TOLAPTRINH#295] Chuẩn hóa ký số EMR 3 tầng (Phần 1/2) — Zero-password `Action="XEM"`, `NguoiThaoTac` & `FrmChuyenVien`
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Mục đích:** Gỡ tra CTS/mật khẩu plaintext khi xem lại PDF đã ký trên `UcEmrBantWorkspace`, mở đúng màn hình xác nhận ký số khi bấm **Ký số** trên `FrmChuyenVien` (giữ nguyên hành vi in trực tiếp / xem trước của `btnInan` và `btnXem`), chuẩn hóa cổng `FrmBANTChung`, và bổ sung `NguoiThaoTac` cho toàn bộ form khởi tạo `DHEmrContext`.
+- **Yêu cầu CSDL:** **`Zero-DDL 100%`**.
+---
+### Phần 2 — Chi tiết thay đổi
+- 🐛: `Prescription/Controls/UcEmrBantWorkspace.cs`: bỏ `GetThongTinCTS` & plaintext `username`/`password` trong `TruyVanPdfDaKyConHieuLuc` (`Action="XEM"`).
+- 🐛: `Prescription/Forms/FrmChuyenVien.cs`: nút `btnKySo` truyền `pInTrucTiep = false` để mở `XFrmPdfSignVerification`; giữ đúng cực tính `btnInan` theo `FrmMain.iGiayChuyenVien == 0`.
+- ✨: `Prescription/Forms/FrmBANTChung.cs`: chuẩn hóa cổng `EmrEmbeddedPrintScope.IsActive || ClsDhEmrOutpatientHelper.IsDhEmrEnabled()` và bổ sung `NguoiThaoTac`.
+- ✨: `Prescription/Controls/UcEmrBantWorkspace.YhctFull.cs` & 10 form (`FrmBenhAnNgoaiTru`, `FrmCanLamSang`, `FrmHoiChan`, `FrmQTDieuTri`, `FrmTKBANT{Chung,Mat,PHCN,RHM,TMH,YHCT}`): bổ sung `NguoiThaoTac` (đưa lời gọi tra cứu ra ngoài vòng lặp `foreach`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/295
+- 📗: Zero-DDL 100%.
+- 📕: E2E WinForms trên `96148` (`dh-his-bridge v3.31.6`, `dh-chukyso-go@fcdaf621`, `0% PII`, `0% QR`):
+  - ![E2E EMR_KY_THEO_QUY_TRINH=true (DA_TRINH_KY)](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612290809-367_capture_e2e-295-pkpn-r2_1798531725841.png)
+  - ![E2E EMR_KY_THEO_QUY_TRINH=false (DA_KY_DU EasyCA sandbox)](https://lqqnqxgltxypjldfawom.supabase.co/storage/v1/object/public/HIS_BUCKET/bridge-debug/202612290813-369_capture_e2e-295-pkpn-r2_1798532011261.png)
+---
+
 ## [v.3.26.1230.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612301-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612301-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612301-NasDHSolutions.json)</sup></sup></sub>
 ### [TOLAPTRINH#303 · TOLAPTRINH#304] Chuẩn hóa layout 8/8 form nhúng EMR (Item #367) & Vá nút Bỏ qua / chống crash Chỉnh-Xóa họ BANT (Item #369)
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
