@@ -6,6 +6,35 @@
 
 #
 
+## [v.3.26.1230.9]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612309-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612309-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612309-NasDHSolutions.json)</sup></sup></sub>
+### Hỗ trợ triển khai & Hướng dẫn khách hàng (`LOI#1165`)
+- **Phạm vi áp dụng:** Tự động bật (Zero-DDL, không cần cấu hình tham số hệ thống mới). Phục hồi chức năng Kết thúc ĐT / Tổng kết BANT (theo đợt & theo ngày), Khám bệnh → BANT và mẫu BANT cho hồ sơ cũ `mahsba = '26'`/`'29'` trên các DB dùng danh mục `current.dmhsba` cũ.
+- **Yêu cầu CSDL / dịch vụ:** Không yêu cầu thay đổi CSDL; triển khai đồng bộ `OTH.Adapter.dll`, `HosPre.DataAccess.dll`, `HosPre.Reports.dll`, `Prescription.exe` (tương thích ngược với máy trạm chạy bản cũ).
+- **Tài liệu hướng dẫn khách hàng (`dh-assets/dh-huong-dan`):** [Wiki hướng dẫn](https://i.dh-his.com/dh-assets/dh-huong-dan/wiki)
+- **Tài liệu mô tả hệ thống:** https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Kham-benh-Ke-toa/Mo-ta-Sua-loi-ket-thuc-BANT-theo-dot-va-tuong-thich-dmhsba-cu.md
+### Chi tiết thay đổi kỹ thuật
+- 🐛: Sửa `FrmBenhAnNgoaiTru.TKBenhAn()`, `BantEndSyncHelper`, `FrmKhamBenh`, `UcEmrBantWorkspace*`, `BantMauFieldRegistry` sang `IsBantMaHsbaYHCT`/`IsBantMaHsbaPHCN`; bổ sung refresh `loadData()` sau khi đóng form Tổng kết ở các chuyên khoa BANT (`20, 21, 22, 23, YHCT, PHCN`) và hiển thị cảnh báo tiếng Việt khi `mahsba` không hợp lệ thay vì im lặng.
+- ☑: https://i.dh-his.com/hdhiswork/LOI/issues/1165
+- 📗: Zero-DDL; đối soát `EXPLAIN (ANALYZE, BUFFERS)` (`0.784 ms`, `Index Scan`) trên `an_hongduc_12_29122026`.
+- 📕: Tài liệu mô tả hệ thống: https://github.com/dhhiswork/Mo-ta-he-thong/blob/main/Kham-benh-Ke-toa/Mo-ta-Sua-loi-ket-thuc-BANT-theo-dot-va-tuong-thich-dmhsba-cu.md
+  - ![Case 1 vs Case 2 KTDT Theo dot](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301033-936_debug-image-prescription-bant-case1-vs-case2-truoc-sau-ktdt-theodot.png)
+  - ![Case 1 vs Case 2 DangDT Theo dot](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301033-938_debug-image-prescription-bant-case1-vs-case2-truoc-sau-dangdt-theodot.png)
+  - ![Case 2.2 Tab YHCT bayhct](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301114-943_debug-image-prescription-frmtkbantyhct-r2-case22-tab-yhct-bayhct.png)
+  - ![Case 2.2 Luu ket thuc DT](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301033-939_debug-image-prescription-frmtkbantyhct-case2-luu-ketthuc-thanhcong.png)
+  - ![Case 2.2 Sau dong form chuyen danh sach](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301114-944_debug-image-prescription-frmbenhanngoaitru-r2-case22-chuyensang-ketthucdt.png)
+  - ![Case 2.3 Theo ngay 26 vs 28](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301114-948_debug-image-prescription-bant-r2-case23-theongay-mahsba26-vs-28.png)
+  - ![Case 2.4 DangDT Theo ngay](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301114-949_debug-image-prescription-frmtkbantyhct-r2-case2-dangdt-theongay-mahsba26.png)
+  - ![Case 3.1 Kham benh mo BANT YHCT](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301114-951_debug-image-prescription-frmbantyhct-r2-case31-khambenh-mo-bant-yhct.png)
+  - ![Case 3.1 Lich su BANT cu](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301114-952_debug-image-prescription-frmchon-r2-case31-lichsu-bant-cu-mahsba26.png)
+  - ![Case 3.2 PrintPreview BANT YHCT](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301114-950_debug-image-prescription-printpreview-r2-case32-in-bant-yhct-mahsba26.png)
+  - ![Case 3.2 Hoi quy Treatment](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301114-953_debug-image-treatment-frmkhambenhnoitru-r2-case32-hoiquy-mahsba26.png)
+  - ![Case 3.3 Doi tuong Thu Phi](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301114-947_debug-image-prescription-frmtkbantyhct-r2-case33-thuphi-mahsba26.png)
+  - ![Case 3.3 Canh bao mahsba khong hop le](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301033-942_debug-image-prescription-frmbenhanngoaitru-case3-canhbao-mahsba-khonghople.png)
+  - ![Case 3.1c Tu lap BANT noi tiep](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301205-debug-image-prescription-frmbenhanngoaitru-r3-case31-tulap-bant-noitiep-mahsba26.png)
+  - ![Case 3.1d Xoa BANT DelNgoaiTru](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301205-debug-image-prescription-frmbenhanngoaitru-r3-case31-xoa-bant-delngoaitru-mahsba26.png)
+  - ![Case 3.2c Trang bia BANT YHCT](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301205-debug-image-prescription-printpreview-r3-case32-trangbia-bant-yhct-mahsba26.png)
+  - ![Case 3.2d Phieu 36/BV2](https://qbsuhafypjhbdmwkygfy.supabase.co/storage/v1/object/public/nguyenvietvinh/issues/issue-1165/202612301205-debug-image-prescription-printpreview-r3-case32-phieu36bv2-yhct-mahsba26.png)
+
 ## [v.3.26.1230.8]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612308-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612308-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612308-NasDHSolutions.json)</sup></sup></sub>
 
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
