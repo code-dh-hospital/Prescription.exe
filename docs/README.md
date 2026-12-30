@@ -6,6 +6,29 @@
 
 #
 
+## [v.3.26.1230.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612300-NasDHSolutions.json)</sup></sup></sub>
+### [TOLAPTRINH#297] Sửa lỗi trống 2 ô giới tính Nam/Nữ trên Tóm tắt BANT (`MS: 52/BV2`) & tích hợp bản vá `XtraRPT`
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Vị trí trên phần mềm (UI thực tế HIS):** `Prescription` → **Bệnh án Ngoại trú** (`FrmBenhAnNgoaiTru`) → không gian EMR (`UcEmrBantWorkspace`) → mẫu **Tóm tắt Bệnh án Ngoại trú (`MS: 52/BV2`)** cho cả 4 loại (`Chung`, `RHM`, `YHCT`, `PHCN`).
+- **Mục đích:**
+  1. Khắc phục tình trạng trống cả 2 ô kiểm giới tính `☐ Nam ☐ Nữ` trên mẫu `.repx` tùy chỉnh (`Prescription_TomTatBANTChung`, `Prescription_TomTatBANTRHM`, `Prescription_TomTatBANTYHCT`, `Prescription_TomTatBANTPHCN`) khi nạp từ `current.xtrareports`.
+  2. Chuẩn hóa so sánh giới tính `.Trim()` không phân biệt hoa/thường (`"Nam"`, `"Nữ"`, `"Nu"`) ở cả 4 form `FrmTKBANT{Chung,PHCN,RHM,YHCT}`.
+  3. Sửa lỗi chính tả `"Tóm tăt"` → `"Tóm tắt"` tại `FrmTKBANTChung`.
+  4. Tích hợp đồng bộ bản vá **`XtraRPT`** (Cụm 1: bỏ `WebUtility.HtmlEncode` gây `#243;`, đúng tên phiếu ký số/từ chối ký, đúng họ tên người ký thật, đúng dấu `&`).
+- **Yêu cầu CSDL:** **`Zero-DDL 100%`** — không cần sửa `.repx` trong `current.xtrareports`, tương thích PostgreSQL `9.4+`.
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: `Prescription/Controls/UcEmrBantWorkspace.cs` (`SanitizeEmrReport`): áp dụng `HosPre.Reports.xtraTomTatBenhAn.ApDungCheckboxTomTatBenhAn(rpt)` + gắn sự kiện `OnTomTatBenhAnBeforePrint` idempotent cho mọi mẫu `TomTatBANT*` nạp từ XML tùy chỉnh.
+- 🐛:
+  - Khắc phục 100% lỗi trống 2 ô `chkNam`/`chkNu` (và 11 checkbox khác) trên `MS: 52/BV2` (`Chung`, `RHM`, `YHCT`, `PHCN`) cho cả bệnh nhân Nam & Nữ.
+  - Chuẩn hóa `.Trim()` + `OrdinalIgnoreCase` cho `checkNam`/`checkNu` tại `FrmTKBANTChung.cs`, `FrmTKBANTPHCN.cs`, `FrmTKBANTRHM.cs`, `FrmTKBANTYHCT.cs`.
+  - Sửa chính tả `"Tóm tăt"` → `"Tóm tắt"` tại `FrmTKBANTChung.cs:1359, :1361`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/297
+- 📗: Zero-DDL 100% (tương thích PG `9.4+`).
+- 📕: Kiểm chứng E2E Trước/Sau trên DB `db_96148_p_7d_7d_20261228_20261228_092426` (`96148`, `16/16` tổ hợp `Chung/RHM/YHCT/PHCN × Nam/Nữ/khoảng trắng/hoa` PASS, `dh-his-bridge v3.31.6`, `0% PII`, `0% QR`):
+  - ![Trước/Sau MS 52/BV2 RHM Nữ & YHCT Nam](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-297/debug-image-prescription-tomtatbant-52bv2-before-after.png)
+  - ![Live Bridge v3.31.6 FrmBenhAnNgoaiTru (0% PII)](https://nnotmymmhysawugaoegv.supabase.co/storage/v1/object/public/image-debug/issues/issue-297/debug-image-prescription-frmbenhanngoaitru-bridge-v3316.png)
+
 ## [v.3.26.1229.6]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612296-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612296-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612296-NasDHSolutions.json)</sup></sup></sub>
 ### [TOLAPTRINH#244] Phát hành `Prescription.exe` tích hợp bản vá ký số Giấy chuyển tuyến TT01 & `XemTaiLieu` (Item #361 · PR #887)
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
