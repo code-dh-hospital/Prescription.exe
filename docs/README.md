@@ -6,6 +6,53 @@
 
 #
 
+## [v.3.26.1230.1]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612301-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612301-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612301-NasDHSolutions.json)</sup></sup></sub>
+### [TOLAPTRINH#303 · TOLAPTRINH#304] Chuẩn hóa layout 8/8 form nhúng EMR (Item #367) & Vá nút Bỏ qua / chống crash Chỉnh-Xóa họ BANT (Item #369)
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Vị trí trên phần mềm (UI thực tế HIS):** `Prescription` → **Khám bệnh** (`FrmKhamBenh`) → tab **Bệnh án ngày (Hồ sơ EMR)** (`UcEmrBantWorkspace`) và các màn hình họ **Bệnh án Ngoại trú (BANT)** (`FrmBANTChung`, `FrmBANTRHM`, `FrmBANTYHCT`, `FrmBANTTMH`, `FrmBANTPHCN`, `FrmTKBANT*`, `FrmQTDieuTri`, `FrmPhauThuat`).
+- **Mục đích (gộp 2 cải tiến trong 1 bản phát hành `Prescription.exe`):**
+  1. **Sửa lỗi che/cắt mép trái & kẹt khung khi bấm `F5` / `↔ Toàn khung` / `«` phủ đủ `8/8` form con nhúng (`TOLAPTRINH#304` · Item #367 · PR #894):**
+     - Hết hoàn toàn tình trạng cắt nhãn mép trái (`label9` từ `-78px` về `+4px`, `FrmBANTRHM.label14` từ `-251px` về `+8px`) trên màn hình `1024×768`, `1366×768`, `1920×1080` nhờ chuẩn hóa `AnchorStyles.Top`/`None`/`Bottom` sang giữ mép trái (trừ `ControlButton`), cộng bù thiếu ngang/dọc (bọc đủ `groupBox7`, `txtDaXuTri`, `btnLayThongTinBACu`, `btnBantMau`) và bật cuộn ngang/dọc sạch.
+     - Phá khóa `WS_CHILD | WS_MAXIMIZE` trên `5/8` form khi bấm **`F5`**, **`↔ Toàn khung`**, **`«` (thu gọn cây)** hoặc đổi kích thước cửa sổ (`737px → 1336px`, 0px khoảng trắng thừa bên phải).
+     - Chặn phím **`F5`** rò xuống `dieuChuyen()` gây nhảy focus sang `ccboNgay` trong khi vẫn ẩn/hiện thanh menu trái `ebPrescription` mượt; giữ nguyên độ rộng cây trái `320px` khi bấm `F5` (không tự phình `406px`).
+  2. **Sửa nút `Bỏ qua` không xóa 6 ô mặc định & chống crash `Chỉnh`/`Xóa`/`In`/`Chuyển chi phí` trên họ BANT `10` file (`TOLAPTRINH#303` · Item #369 · PR #892):**
+     - Ở trạng thái `CHƯA NHẬP` có sẵn giá trị mặc định, bấm **`Bỏ qua`** xóa sạch các ô mặc định (6 ô trên Chung/YHCT, 4 ô trên RHM), giữ nguyên Lý do vào viện / Chẩn đoán / Sinh hiệu, hoàn trả số bệnh án tạm trong `current.sobangoai` (`tam=false, dacap=false`), chuyển nút về **`&Lập mới`** (`Enabled=true`) và khóa đúng `Xóa`/`Khám CK`/`In` (`Enabled=false`, 0 crash).
+     - Vá hoàn tác nút `Bỏ qua` trên `FrmQTDieuTri` (`btnBoQuaYL`, `btnBoquaKetQua`) và chống crash null/state trên 5 form BANT cũ (`FrmBANTTMH`, `FrmBANTPHCN`, `FrmTKBANTTMH`, `FrmTKBANTMat`, `FrmTKBANTPHCN`).
+- **Mặc định an toàn & Yêu cầu CSDL:** **`Zero-DDL 100%`** (không tạo/sửa bảng, cột hay trigger; tương thích PostgreSQL `9.4+`); không cần cấu hình DB mới; khi tắt tùy chọn `EmrBant.BatHoSoEmrTaiKhamBenh = false` giữ nguyên **100%** tab `DS Bệnh án ngày` và luồng popup `ShowDialog()` cũ không đổi 1 pixel.
+- **Bảng phiên bản tương thích:**
+| Thứ tự DAG | Module | Phiên bản phát hành |
+| :---: | :--- | :--- |
+| 1 | `Prescription.exe` | **`v.3.26.1230.1`** *(bản phát hành gộp PR #892 + PR #894, không thay đổi DLL tầng dưới)* |
+- **Tài liệu hướng dẫn (Wiki `dh-assets/dh-huong-dan`):**
+  - Wiki: https://i.dh-his.com/dh-assets/dh-huong-dan/wiki/Kham-benh-Ho-so-EMR-BANT-ngay-PR-814
+  - HTML offline: https://i.dh-his.com/dh-assets/dh-huong-dan/raw/branch/main/guides/kham-benh/ho-so-emr-bant-ngay-pr-814.html
+---
+### Phần 2 — Chi tiết thay đổi
+- ✨: `Prescription/Controls/UcEmrBantWorkspace.cs` & `UcEmrBantWorkspace.YhctFull.cs` (`PR #894` · Item #367 PA 1): bổ sung `ChuanHoaFormNhungNhapLieu`, `ChuanHoaContainerVaAnchor`, `TinhKichThuocToiThieuFormNhap` (`TinhThieuChieuRongDeQuy` 2-pass + `TinhThieuChieuCaoDeQuy`), `DongBoKichThuocFormNhap` chống dao động scrollbar, `GiaiPhongFormNhap` chống memory leak, tinh chỉnh `CapNhatSplitterResponsive()` / `ToggleThuGonCay()`, và `ProcessCmdKey(Keys.F5)` chặn nhảy focus `ccboNgay`.
+- 🐛:
+  - (`TOLAPTRINH#304` · Item #367 · `PR #894`): khắc phục triệt để lỗi che/cắt mép trái (`Anchor=Top`/`None` -> `Top|Left`, bù offset `minLeft < 0`), lỗi khóa `WS_CHILD | WS_MAXIMIZE` gây khoảng trắng phải khi bấm `F5`/`↔ Toàn khung`/`«`, lỗi mở form cuộn lửng trên `FrmTKBANTYHCT`, và lỗi reload tab sau `GiaiPhongFormNhap` phủ đủ `8/8` form con nhúng.
+  - (`TOLAPTRINH#303` · Item #369 · `PR #892`): vá nút `Bỏ qua` & chống crash `Chỉnh`/`Xóa`/`In`/`Chuyển chi phí` trên 10 file (`UcEmrBantWorkspace.cs`, `FrmBANTChung.cs`, `FrmBANTRHM.cs`, `FrmBANTYHCT.cs`, `FrmBANTTMH.cs`, `FrmBANTPHCN.cs`, `FrmTKBANTTMH.cs`, `FrmTKBANTMat.cs`, `FrmTKBANTPHCN.cs`, `FrmQTDieuTri.cs`); xóa sạch 6/4 ô mặc định khi `Bỏ qua`, hoàn trả `current.sobangoai`, mở `&Lập mới` và khóa `Xóa`/`Khám CK`/`In`.
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/303
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/304
+- 📗: Zero-DDL 100% (0 SQL/DDL mới, tương thích PostgreSQL `9.4+`).
+- 📕: Build Release sạch (`0` lỗi), review độc lập chỉ-đọc `PASS (0 P0 / 0 P1 / 0 P2)`, smoke E2E kết hợp cả 2 bản vá trên `dh-his-bridge v3.31.6` đạt 100% (`label9=+4px`, `F5`/`Toàn khung` giãn `1319×666`, `Panel1=320px`, `Bỏ qua` xóa sạch 6 ô mặc định, hoàn trả `sobangoai 9002→9001`, `&Lập mới` enabled, `0` UI exception), đủ **14/14 ảnh E2E S3 (`0% PII`, `HTTP 200`)**:
+  - **6 ảnh `#367` (`TOLAPTRINH#304` — Chuẩn hóa layout 8/8 form nhúng & F5/Toàn khung):**
+  - ![1366x768 Mặc định Trước vs Sau](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-367/202612300226-1415_item367-cmp-1366-default.png)
+  - ![1366x768 F5 + Toàn khung Trước vs Sau](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-367/202612300227-1416_item367-cmp-1366-f5-toankhung.png)
+  - ![1366x768 Sau F5 giữ nguyên focus txtLyDoVaoVien](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-367/202612300227-1403_item367-after-1366-chung-f5.png)
+  - ![1024x768 FrmBANTRHM Trước vs Sau](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-367/202612300227-1417_item367-cmp-1024-rhm.png)
+  - ![Kiểm chứng 4/8 form con tại 1366x768](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-367/202612300227-1418_item367-grid-4forms-after.png)
+  - ![Kiểm chứng YHCT (26) & Chế độ Xem tại 1618x930](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-367/202612300227-1419_item367-grid-yhct-and-xem.png)
+  - **8 ảnh `#369` (`TOLAPTRINH#303` — Vá nút Bỏ qua & chống crash Chỉnh/Xóa họ BANT):**
+  - ![FrmBANTChung trước Bỏ qua](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-369/202612300212-713_item369_01_chung_before_boqua.png)
+  - ![FrmBANTChung sau Bỏ qua](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-369/202612300212-714_item369_02_chung_after_boqua.png)
+  - ![FrmBANTChung sau Lập mới và Lưu](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-369/202612300212-716_item369_03_chung_saved_input.png)
+  - ![FrmBANTRHM trước Bỏ qua](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-369/202612300212-717_item369_04_rhm_before_boqua.png)
+  - ![FrmBANTRHM sau Bỏ qua](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-369/202612300212-718_item369_05_rhm_after_boqua.png)
+  - ![FrmBANTYHCT trước Bỏ qua](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-369/202612300212-719_item369_06_yhct_before_boqua.png)
+  - ![FrmBANTYHCT sau Bỏ qua](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-369/202612300212-720_item369_07_yhct_after_boqua.png)
+  - ![Đổi đa bệnh nhân BN A -> BN B -> BN A](https://toaphtkusnojnfctgvnz.supabase.co/storage/v1/object/public/ohau27.08/issues/issue-369/202612300212-721_item369_08_multi_patient_bna_roundtrip.png)
+
 ## [v.3.26.1230.0]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612300-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612300-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612300-NasDHSolutions.json)</sup></sup></sub>
 ### [TOLAPTRINH#297] Sửa lỗi trống 2 ô giới tính Nam/Nữ trên Tóm tắt BANT (`MS: 52/BV2`) & tích hợp bản vá `XtraRPT`
 ### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
