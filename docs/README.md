@@ -6,6 +6,19 @@
 
 #
 
+## [v.3.26.1231.9]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612319-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612319-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612319-NasDHSolutions.json)</sup></sup></sub>
+﻿## Prescription.v.3.26.1231.8
+### Phần 1 — Hỗ trợ triển khai & hướng dẫn khách hàng
+- **Nội dung:** Đồng bộ quy tắc phiên BS trực (`admin`/BS giữ nguyên tài khoản thật; ĐD/thư ký tra mới `current.lichtruc_pre` qua `FrmDSBacSi`) & cảnh báo 3 dòng rõ ràng khi `DA_TRINH_KY` trên `FrmRaToa` (gồm `InToaThuocTT55` và `InToaThuocThang`), `FrmKhamBenh`, `FrmBenhAnNgoaiTru`, `FrmCanLamSang`; **giữ nguyên 100%** `TOLAPTRINH#307` (`v.3.26.1231.7`) và `PR #924` (`v.3.26.1231.6`).
+- **CSDL:** Zero-DDL 100% (tương thích PostgreSQL 9.4+).
+- **Phiên bản đồng bộ DAG:** `XtraRPT 3.26.1231.4` → `DH.ReportCLS 3.26.1231.2`, `Utilities.Executable 1.26.1231.1` → `Prescription 3.26.1231.8`.
+### Phần 2 — Chi tiết kỹ thuật & bằng chứng E2E (`0% PII`)
+- ✨: `ClsBacSiGiaoCaHelper.ResolveSigningTaiKhoan` (fail-closed khi `ktQuyenKham` lỗi), `FormatDaTrinhKyNotice` (nhánh `alreadyOnDuty`), `PushPrescriptionSigningScope` trên cả 4 form (gồm `InToaThuocTT55` & `InToaThuocThang`).
+- ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/315
+- 📗: Zero-DDL 100%. E2E ký số thật `50.88:5441` (`EMR_KY_THEO_QUY_TRINH=false`): `96148 Đơn thuốc TT05` (`FrmRaToa`, `BS 438`), `96148 SA200`, `96148 DT01` PASS; `96152 SA201` (`175; 317`) chưa có CTS trên `:5441`; live `true` kiểm bằng **31/31 unit tests**.
+- ![96148 SA200 và DT01 ký số DH-EMR thật trên 50.88:5441](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-315/202612310629-867_item401_real5088_96148_sa_dt_signed_v2.png)
+- ![96148 Đơn thuốc TT05 (FrmRaToa) và zoom dấu tích xanh cấp 2 SA200](https://xgtqkapnwmjscfabjeod.supabase.co/storage/v1/object/public/votranh415/issues/issue-315/202612310629-869_item401_real5088_96148_rx_and_zoom_v3.png)
+
 ## [v.3.26.1231.7]() <sub><sup><sup>[⬇️OneDrive](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612317-OneDrive.json) [⬇️GoogleStorage](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612317-GoogleStorage.json) [⬇️NasDHSolutions](https://code-dh-hospital.github.io/directTo/?&redirect_url=https%3A%2F%2Fo-dh-007-default-rtdb.asia-southeast1.firebasedatabase.app%2FdirectTo%2FPrescriptionexe%2F32612317-NasDHSolutions.json)</sup></sup></sub>
 - ✨: Phát hành đồng bộ `Prescription.exe` tiêu thụ bộ DLL Chặng 4 (`OTH.Entity`, `OTH.Adapter`, `OTH.XForms`, `XtraRPT`, `DH.XML4750`, `DH.ReportCLS`) hỗ trợ xem & in bắt buộc phiếu PDF kết quả xét nghiệm đã ký số từ đối tác (LabConn) trên Web Go (`xem-xn.html`) qua SSO vé 1 lần 30s tại `FrmKhamBenh` (`btnKQXetNghiem`), `FrmLichSuBenh`, `FrmCanLamSang`, `FrmTKChiPhi`, `FrmSinhThiet`, `FrmKhamSucKhoe_PhuSanCT`; áp dụng thống nhất chính sách cấm in `ketquacls` (`camin=1` ẩn in/lưu, khóa `Ctrl+P`/`Ctrl+S` trên cả WebView2 lẫn `XFrmPdfViewer`).
 - ☑: https://i.dh-his.com/hdhiswork/TOLAPTRINH/issues/307
